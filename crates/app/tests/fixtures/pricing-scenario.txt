@@ -1,0 +1,201 @@
+pricing scenario (offline, deterministic, BTC-PERP, quote USD, virtual time)
+WARNING: every parameter is illustrative, not calibrated, not a trading recommendation;
+         quote intentions authorize nothing and no order is sent anywhere
+[01] configuration snapshot
+     instrument 1 BTC perpetual: price ≤ 1 decimals, ≤ 5 significant figures, integers exempt: true; lot 0.00001 BTC; min notional none (not documented by the venue)
+     A fixed       fixed_spread fair=midpoint sizes 0.001/0.001 digest 1c048759d9b9fa2d
+     B fixed+skew  fixed_spread fair=microprice sizes 0.001/0.001 digest 7fae6930f2e73b1a
+     C dynamic     dynamic_spread fair=midpoint sizes 0.001/0.001 digest 1c4a71e8922dbfa0
+     D avellaneda  avellaneda_stoikov fair=midpoint sizes 0.001/0.001 digest bafbd9de2aba819a
+     D precomputed arrival term ln(1+γQ/κ)/(γQ) = 1.999980000 USD (Q = 0.001 BTC; limit 1/κ = 2 USD as γ → 0)
+[02] venue normalization (bid rounds down, ask rounds up; quantity never up)
+              9999.95 → bid    9999.9 ask     10000 (step 0.1)
+             10000.04 → bid     10000 ask     10001 (step 1)
+              99999.6 → bid     99999 ask    100000 (step 1)
+             100000.4 → bid    100000 ask    100001 (step 1)
+            123456.78 → bid    123456 ask    123457 (step 1)
+     ok   0.001239 BTC normalizes down to 0.00123 BTC
+[03] warm-up on a balanced market (one snapshot per second)
+     book gen=1 seq=6 age=0ms  bid 97001 x 0.5  ask 97002 x 0.5  spread 1 (0.10bp)
+     mid 97001.500000  microprice 97001.500000  imbalance top 0/1000000 depth5 0/2800000 (bid 1.4 ask 1.4 BTC)
+     volatility ready σ²=1.062790e-10/s σ=1.030917e-5/√s (5 returns); position 0 BTC, worst case [0, 0]
+     A fixed       fair 97001.500000  shift [0, 0]  half 5/5  raw 96996.5/97006.5
+                   quotes [two_sided] bid 96996 x 0.001 | ask 97007 x 0.001; plan bid place 96996 | ask place 97007
+     B fixed+skew  fair 97001.500000  shift [0, 0]  half 29.10045/29.10045  raw 96972.39955/97030.60045
+                   quotes [two_sided] bid 96972 x 0.001 | ask 97031 x 0.001
+     C dynamic     fair 97001.500000  shift [0, 0]  half 24.877554/24.877554  raw 96976.622446/97026.377554
+                   spread components: min 5 fee 14.550225 adverse 4.850075 vol 5.477254 model 24.877554 market 0.25 max 200
+                   quotes [two_sided] bid 96976 x 0.001 | ask 97027 x 0.001
+     D avellaneda  fair 97001.500000  shift [0, 0]  half 2.000281/2.000281  raw 96999.499719/97003.500281
+                   model: τ=60s σ²_price=1.000010e0 USD²/s shift=0.000000 half=2.000280/2.000280 USD
+                   quotes [two_sided] bid 96999 x 0.001 | ask 97004 x 0.001
+     ok   every strategy quotes both sides once volatility is ready
+     ok   every quote is passive against the observed book
+[04] imbalanced book: bid quantity 4x the ask
+     book gen=1 seq=7 age=0ms  bid 97001 x 2  ask 97002 x 0.5  spread 1 (0.10bp)
+     mid 97001.500000  microprice 97001.800000  imbalance top 1500000/2500000 depth5 1500000/4300000 (bid 2.9 ask 1.4 BTC)
+     volatility ready σ²=8.805037e-11/s σ=9.383516e-6/√s (6 returns); position 0 BTC, worst case [0, 0]
+     A fixed       fair 97001.500000  shift [0, 0]  half 5/5  raw 96996.5/97006.5
+                   quotes [two_sided] bid 96996 x 0.001 | ask 97007 x 0.001; plan bid place 96996 | ask place 97007
+     B fixed+skew  fair 97001.800000  shift [0, 0]  half 29.10054/29.10054  raw 96972.69946/97030.90054
+                   quotes [two_sided] bid 96972 x 0.001 | ask 97031 x 0.001
+     C dynamic     fair 97001.500000  shift [0, 0]  half 24.385754/24.385754  raw 96977.114246/97025.885754
+                   spread components: min 5 fee 14.550225 adverse 4.850075 vol 4.985454 model 24.385754 market 0.25 max 200
+                   quotes [two_sided] bid 96977 x 0.001 | ask 97026 x 0.001
+     D avellaneda  fair 97001.500000  shift [0, 0]  half 2.000229/2.000229  raw 96999.499771/97003.500229
+                   model: τ=60s σ²_price=8.284916e-1 USD²/s shift=0.000000 half=2.000229/2.000229 USD
+                   quotes [two_sided] bid 96999 x 0.001 | ask 97004 x 0.001
+     ok   microprice moves toward the ask when bids are heavier
+[05] rising prices then a high-volatility regime
+     book gen=1 seq=13 age=0ms  bid 97152 x 0.5  ask 97153 x 0.5  spread 1 (0.10bp)
+     mid 97152.500000  microprice 97152.500000  imbalance top 0/1000000 depth5 0/2800000 (bid 1.4 ask 1.4 BTC)
+     volatility ready σ²=8.825618e-8/s σ=2.970794e-4/√s (12 returns); position 0 BTC, worst case [0, 0]
+     A fixed       fair 97152.500000  shift [0, 0]  half 5/5  raw 97147.5/97157.5
+                   quotes [two_sided] bid 97147 x 0.001 | ask 97158 x 0.001; plan bid place 97147 | ask place 97158
+     B fixed+skew  fair 97152.500000  shift [0, 0]  half 29.14575/29.14575  raw 97123.35425/97181.64575
+                   quotes [two_sided] bid 97123 x 0.001 | ask 97182 x 0.001
+     C dynamic     fair 97152.500000  shift [0, 0]  half 177.514227/177.514227  raw 96974.985773/97330.014227
+                   spread components: min 5 fee 14.572875 adverse 4.857625 vol 158.083727 model 177.514227 market 0.25 max 200
+                   quotes [two_sided] bid 96974 x 0.001 | ask 97331 x 0.001
+     D avellaneda  fair 97152.500000  shift [0, 0]  half 2.249885/2.249885  raw 97150.250115/97154.749885
+                   model: τ=60s σ²_price=8.330155e2 USD²/s shift=0.000000 half=2.249885/2.249885 USD
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97155 x 0.001
+     ok   volatility widens the model spreads
+[06] positive inventory (simulated fill: buy 0.2 BTC)
+     ok   fill applied in the offline trading state
+     A fixed       fair 97152.500000  shift [0, 0]  half 5/5  raw 97147.5/97157.5
+                   quotes [two_sided] bid 97147 x 0.001 | ask 97158 x 0.001; plan bid place 97147 | ask place 97158
+     B fixed+skew  fair 97152.500000  shift [20, 20]  half 29.14575/29.14575  raw 97103.35425/97161.64575
+                   quotes [two_sided] bid 97103 x 0.001 | ask 97162 x 0.001
+     C dynamic     fair 97152.500000  shift [20, 20]  half 177.514227/177.514227  raw 96954.985773/97310.014227
+                   spread components: min 5 fee 14.572875 adverse 4.857625 vol 158.083727 model 177.514227 market 0.25 max 200
+                   quotes [two_sided] bid 96954 x 0.001 | ask 97311 x 0.001
+     D avellaneda  fair 97152.500000  shift [50, 50] bounded  half 2.249885/2.249885  raw 97100.250115/97104.749885
+                   model: τ=60s σ²_price=8.330155e2 USD²/s shift=99.961858 half=2.249885/2.249885 USD
+                   quotes [bid_only] bid 97100 x 0.001 | ask none (would_cross)
+     ok   long inventory lowers the reservation price
+[07] negative inventory (simulated fill: sell 0.4 BTC)
+     ok   fill applied in the offline trading state
+     A fixed       fair 97152.500000  shift [0, 0]  half 5/5  raw 97147.5/97157.5
+                   quotes [two_sided] bid 97147 x 0.001 | ask 97158 x 0.001; plan bid place 97147 | ask place 97158
+     B fixed+skew  fair 97152.500000  shift [-20, -20]  half 29.14575/29.14575  raw 97143.35425/97201.64575
+                   quotes [two_sided] bid 97143 x 0.001 | ask 97202 x 0.001
+     C dynamic     fair 97152.500000  shift [-20, -20]  half 177.514227/177.514227  raw 96994.985773/97350.014227
+                   spread components: min 5 fee 14.572875 adverse 4.857625 vol 158.083727 model 177.514227 market 0.25 max 200
+                   quotes [two_sided] bid 96994 x 0.001 | ask 97351 x 0.001
+     D avellaneda  fair 97152.500000  shift [-50, -50] bounded  half 2.249885/2.249885  raw 97200.250115/97204.749885
+                   model: τ=60s σ²_price=8.330155e2 USD²/s shift=-99.961858 half=2.249885/2.249885 USD
+                   quotes [ask_only] bid none (would_cross) | ask 97205 x 0.001
+     ok   short inventory raises the reservation price
+     ok   flat again
+[08] repricing against live orders (strategy A; orders registered offline only)
+     A fixed       fair 97152.500000  shift [0, 0]  half 5/5  raw 97147.5/97157.5
+                   quotes [two_sided] bid 97147 x 0.001 | ask 97158 x 0.001; plan bid place 97147 | ask place 97158
+     B fixed+skew  fair 97152.500000  shift [0, 0]  half 29.14575/29.14575  raw 97123.35425/97181.64575
+                   quotes [two_sided] bid 97123 x 0.001 | ask 97182 x 0.001
+     C dynamic     fair 97152.500000  shift [0, 0]  half 177.514227/177.514227  raw 96974.985773/97330.014227
+                   spread components: min 5 fee 14.572875 adverse 4.857625 vol 158.083727 model 177.514227 market 0.25 max 200
+                   quotes [two_sided] bid 96974 x 0.001 | ask 97331 x 0.001
+     D avellaneda  fair 97152.500000  shift [0, 0]  half 2.249885/2.249885  raw 97150.250115/97154.749885
+                   model: τ=60s σ²_price=8.330155e2 USD²/s shift=0.000000 half=2.249885/2.249885 USD
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97155 x 0.001
+     ok   both recommended placements registered (pending acknowledgement)
+     A fixed       fair 97152.500000  shift [0, 0]  half 5/5  raw 97147.5/97157.5
+                   quotes [two_sided] bid 97147 x 0.001 | ask 97158 x 0.001; plan bid wait (NotAcknowledged) | ask wait (NotAcknowledged)
+     B fixed+skew  fair 97152.500000  shift [0, 0]  half 29.14575/29.14575  raw 97123.35425/97181.64575
+                   quotes [two_sided] bid 97123 x 0.001 | ask 97182 x 0.001
+     C dynamic     fair 97152.500000  shift [0, 0]  half 177.514227/177.514227  raw 96974.985773/97330.014227
+                   spread components: min 5 fee 14.572875 adverse 4.857625 vol 158.083727 model 177.514227 market 0.25 max 200
+                   quotes [two_sided] bid 96974 x 0.001 | ask 97331 x 0.001
+     D avellaneda  fair 97152.500000  shift [0, 0]  half 2.249885/2.249885  raw 97150.250115/97154.749885
+                   model: τ=60s σ²_price=8.330155e2 USD²/s shift=0.000000 half=2.249885/2.249885 USD
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97155 x 0.001
+     ok   unacknowledged orders: wait
+     ok   acknowledged
+     book gen=1 seq=14 age=0ms  bid 97155 x 0.5  ask 97156 x 0.5  spread 1 (0.10bp)
+     mid 97155.500000  microprice 97155.500000  imbalance top 0/1000000 depth5 0/2800000 (bid 1.4 ask 1.4 BTC)
+     volatility ready σ²=8.106531e-8/s σ=2.847197e-4/√s (13 returns); position 0 BTC, worst case [-0.001, 0.001]
+     A fixed       fair 97155.500000  shift [0, 0]  half 5/5  raw 97150.5/97160.5
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97161 x 0.001; plan bid keep (Throttled { until: MonotonicNanos(15000000000) }) | ask cancel_replace → 97161 (TooAggressive)
+     B fixed+skew  fair 97155.500000  shift [0, 0]  half 29.14665/29.14665  raw 97126.35335/97184.64665
+                   quotes [two_sided] bid 97126 x 0.001 | ask 97185 x 0.001
+     C dynamic     fair 97155.500000  shift [0, 0]  half 170.942577/170.942577  raw 96984.557423/97326.442577
+                   spread components: min 5 fee 14.573325 adverse 4.857775 vol 151.511477 model 170.942577 market 0.25 max 200
+                   quotes [two_sided] bid 96984 x 0.001 | ask 97327 x 0.001
+     D avellaneda  fair 97155.500000  shift [0, 0]  half 2.229538/2.229538  raw 97153.270462/97157.729538
+                   model: τ=60s σ²_price=7.651909e2 USD²/s shift=0.000000 half=2.229537/2.229537 USD
+                   quotes [two_sided] bid 97153 x 0.001 | ask 97158 x 0.001
+     ok   risk side replaced at once, opportunity side throttled
+     A fixed       fair 97155.500000  shift [0, 0]  half 5/5  raw 97150.5/97160.5
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97161 x 0.001; plan bid cancel_replace → 97150 (TooPassive) | ask cancel_replace → 97161 (TooAggressive)
+     B fixed+skew  fair 97155.500000  shift [0, 0]  half 29.14665/29.14665  raw 97126.35335/97184.64665
+                   quotes [two_sided] bid 97126 x 0.001 | ask 97185 x 0.001
+     C dynamic     fair 97155.500000  shift [0, 0]  half 159.588303/159.588303  raw 96995.911697/97315.088303
+                   spread components: min 5 fee 14.573325 adverse 4.857775 vol 140.157203 model 159.588303 market 0.25 max 200
+                   quotes [two_sided] bid 96995 x 0.001 | ask 97316 x 0.001
+     D avellaneda  fair 97155.500000  shift [0, 0]  half 2.196421/2.196421  raw 97153.303579/97157.696421
+                   model: τ=60s σ²_price=6.548014e2 USD²/s shift=0.000000 half=2.196420/2.196420 USD
+                   quotes [two_sided] bid 97153 x 0.001 | ask 97158 x 0.001
+     ok   after the minimum interval the passive side is replaced
+     amend requested on the bid: true
+     A fixed       fair 97155.500000  shift [0, 0]  half 5/5  raw 97150.5/97160.5
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97161 x 0.001; plan bid wait (AmendmentPending) | ask cancel_replace → 97161 (TooAggressive)
+     B fixed+skew  fair 97155.500000  shift [0, 0]  half 29.14665/29.14665  raw 97126.35335/97184.64665
+                   quotes [two_sided] bid 97126 x 0.001 | ask 97185 x 0.001
+     C dynamic     fair 97155.500000  shift [0, 0]  half 159.588303/159.588303  raw 96995.911697/97315.088303
+                   spread components: min 5 fee 14.573325 adverse 4.857775 vol 140.157203 model 159.588303 market 0.25 max 200
+                   quotes [two_sided] bid 96995 x 0.001 | ask 97316 x 0.001
+     D avellaneda  fair 97155.500000  shift [0, 0]  half 2.196421/2.196421  raw 97153.303579/97157.696421
+                   model: τ=60s σ²_price=6.548014e2 USD²/s shift=0.000000 half=2.196420/2.196420 USD
+                   quotes [two_sided] bid 97153 x 0.001 | ask 97158 x 0.001
+     ok   amendment outstanding: wait for its outcome
+     A fixed       fair 97155.500000  shift [0, 0]  half 5/5  raw 97150.5/97160.5
+                   quotes [two_sided] bid 97150 x 0.001 | ask 97161 x 0.001; plan bid wait (UncertainOutcome) | ask cancel (ReplacementWithheld)
+     B fixed+skew  fair 97155.500000  shift [0, 0]  half 29.14665/29.14665  raw 97126.35335/97184.64665
+                   quotes [two_sided] bid 97126 x 0.001 | ask 97185 x 0.001
+     C dynamic     fair 97155.500000  shift [0, 0]  half 159.588303/159.588303  raw 96995.911697/97315.088303
+                   spread components: min 5 fee 14.573325 adverse 4.857775 vol 140.157203 model 159.588303 market 0.25 max 200
+                   quotes [two_sided] bid 96995 x 0.001 | ask 97316 x 0.001
+     D avellaneda  fair 97155.500000  shift [0, 0]  half 2.196421/2.196421  raw 97153.303579/97157.696421
+                   model: τ=60s σ²_price=6.548014e2 USD²/s shift=0.000000 half=2.196420/2.196420 USD
+                   quotes [two_sided] bid 97153 x 0.001 | ask 97158 x 0.001
+     ok   uncertain amendment: no conflicting action
+[09] stale market data (no snapshot for 11 s)
+     book: none quotable (NonQuotable(Stale)) at t=27s
+     A fixed      
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable); plan bid cancel (QuoteSuppressed(BookNotQuotable(Some(Stale)))) | ask cancel (QuoteSuppressed(BookNotQuotable(Some(Stale))))
+     B fixed+skew 
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     C dynamic    
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     D avellaneda 
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     ok   no strategy quotes on a stale book
+     ok   live orders (the uncertain one included) are recommended for cancellation at once
+[10] generation invalidation and reconnection
+     book: none quotable (NonQuotable(GateRevoked)) at t=27s
+     A fixed      
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable); plan bid cancel (QuoteSuppressed(BookNotQuotable(Some(GateRevoked)))) | ask cancel (QuoteSuppressed(BookNotQuotable(Some(GateRevoked))))
+     B fixed+skew 
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     C dynamic    
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     D avellaneda 
+                   quotes [none] bid none (book_not_quotable) | ask none (book_not_quotable)
+     ok   a revoked generation yields no quote
+     book gen=2 seq=1 age=0ms  bid 97050 x 0.5  ask 97051 x 0.5  spread 1 (0.10bp)
+     mid 97050.500000  microprice 97050.500000  imbalance top 0/1000000 depth5 0/2800000 (bid 1.4 ask 1.4 BTC)
+     volatility warming (0 returns over 0 ms); position 0 BTC, worst case [-0.001, 0.001]
+     A fixed       fair 97050.500000  shift [0, 0]  half 5/5  raw 97045.5/97055.5
+                   quotes [two_sided] bid 97045 x 0.001 | ask 97056 x 0.001; plan bid wait (UncertainOutcome) | ask withheld (1 orders have uncertain outcomes)
+     B fixed+skew  fair 97050.500000  shift [0, 0]  half 29.11515/29.11515  raw 97021.38485/97079.61515
+                   quotes [two_sided] bid 97021 x 0.001 | ask 97080 x 0.001
+     C dynamic     fair 97050.500000
+                   quotes [none] bid none (volatility_unavailable) | ask none (volatility_unavailable)
+     D avellaneda  fair 97050.500000
+                   quotes [none] bid none (volatility_unavailable) | ask none (volatility_unavailable)
+     ok   fixed spread quotes the new generation
+     ok   volatility restarted: Avellaneda–Stoikov waits for a new estimate (never zero)
+[11] deterministic replay
+     decision digest c3372d9066bad820; replay: IDENTICAL
+result: PASSED

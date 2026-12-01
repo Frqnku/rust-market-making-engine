@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Study schema, version 1: version 0 plus one change of every kind, used only by
+     the evolution tests. The run header
+     stays outside the message set, in the container header frame. -->
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe"
+                   package="capture_v1" id="1001" version="1"
+                   byteOrder="littleEndian">
+    <types>
+        <composite name="messageHeader">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="templateId" primitiveType="uint16"/>
+            <type name="schemaId" primitiveType="uint16"/>
+            <type name="version" primitiveType="uint16"/>
+        </composite>
+        <composite name="groupSizeEncoding">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="numInGroup" primitiveType="uint16"/>
+        </composite>
+        <type name="u64le" primitiveType="uint64"/>
+        <type name="u32le" primitiveType="uint32"/>
+        <enum name="EndReason" encodingType="uint8">
+            <validValue name="ConnectFailed">1</validValue>
+            <validValue name="SubscribeFailed">2</validValue>
+            <validValue name="TransportClosed">3</validValue>
+            <validValue name="HeartbeatTimeout">4</validValue>
+            <validValue name="Stale">5</validValue>
+            <validValue name="InvalidInput">6</validValue>
+            <validValue name="MarketOverflow">7</validValue>
+            <validValue name="Shutdown">8</validValue>
+            <validValue name="ClockFault" sinceVersion="1">9</validValue>
+        </enum>
+    </types>
+
+    <sbe:message name="GenerationStarted" id="1">
+        <field name="recordSeq" id="1" type="u64le"/>
+        <field name="generation" id="2" type="u64le"/>
+        <field name="observedMonoNs" id="3" type="u64le"/>
+    </sbe:message>
+
+    <sbe:message name="Snapshot" id="2">
+        <field name="recordSeq" id="1" type="u64le"/>
+        <field name="generation" id="2" type="u64le"/>
+        <field name="observedMonoNs" id="3" type="u64le"/>
+        <field name="sourceTimeUnixMs" id="4" type="u64le"/>
+        <field name="sequence" id="5" type="u64le"/>
+        <field name="instrumentId" id="6" type="u32le"/>
+        <field name="venueSequence" id="7" type="u64le" presence="optional" sinceVersion="1"/>
+        <group name="bids" id="10" dimensionType="groupSizeEncoding">
+            <field name="priceAtoms" id="11" type="u64le"/>
+            <field name="quantityAtoms" id="12" type="u64le"/>
+            <field name="orderCount" id="13" type="u32le"/>
+            <field name="bidFlags" id="14" type="u32le" presence="optional" sinceVersion="1"/>
+        </group>
+        <group name="asks" id="20" dimensionType="groupSizeEncoding">
+            <field name="priceAtoms" id="21" type="u64le"/>
+            <field name="quantityAtoms" id="22" type="u64le"/>
+            <field name="orderCount" id="23" type="u32le"/>
+            <field name="askFlags" id="24" type="u32le" presence="optional" sinceVersion="1"/>
+        </group>
+    </sbe:message>
+
+    <sbe:message name="GenerationEnded" id="3">
+        <field name="recordSeq" id="1" type="u64le"/>
+        <field name="generation" id="2" type="u64le"/>
+        <field name="observedMonoNs" id="3" type="u64le"/>
+        <field name="reason" id="4" type="EndReason"/>
+    </sbe:message>
+
+    <sbe:message name="Footer" id="4">
+        <field name="lastRecordSeq" id="1" type="u64le"/>
+    </sbe:message>
+
+    <sbe:message name="Trade" id="5" sinceVersion="1">
+        <field name="recordSeq" id="1" type="u64le"/>
+        <field name="priceAtoms" id="2" type="u64le"/>
+    </sbe:message>
+</sbe:messageSchema>
