@@ -1,0 +1,152 @@
+# ============================================================
+# Rust / Cargo
+# ============================================================
+
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+*.profraw
+*.profdata
+
+# ============================================================
+# Environment variables and secrets
+# ============================================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+**/secrets/
+**/credentials/
+**/wallets/
+**/mm-testnet-private/
+
+# Private account configurations and observations
+observe*.json
+observe*-report.txt
+observe*-console.txt
+observe*-plan*.txt
+observe*-approved.json
+
+# ============================================================
+# Runtime data and financial persistence
+# ============================================================
+
+/data/
+/captures/
+/journals/
+/storage/
+/runtime/
+/state/
+/logs/
+
+*.log
+*.wal
+*.db
+*.sqlite
+*.sqlite3
+*.partial
+*.mmcap
+*.parquet
+
+# ============================================================
+# Generated audit archives
+# ============================================================
+
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ============================================================
+# Profiling and generated reports
+# ============================================================
+
+/coverage/
+/criterion/
+/profiling/
+/flamegraphs/
+
+perf.data
+perf.data.*
+callgrind.out.*
+cachegrind.out.*
+dhat-heap.json
+lcov.info
+
+# ============================================================
+# AI coding assistants — local configuration
+# ============================================================
+
+/.claude/settings.local.json
+/.claude/worktrees/
+/.claude/projects/
+/.codex/auth.json
+/.codex/sessions/
+/.codex/log/
+
+# ============================================================
+# IDEs and editors
+# ============================================================
+
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Operating systems
+# ============================================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ============================================================
+# Temporary files
+# ============================================================
+
+/tmp/
+/temp/
+/scratch/
+/scratchpad/
+
+*.tmp
+*.bak
+*.old
+
+# ============================================================
+# Python qualification and benchmark scripts
+# ============================================================
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# ============================================================
+# Repository-specific generated qualification data
+# ============================================================
+
+# Raw per-process benchmark captures are reproducible from the checked-in
+# qualification scripts. Keep the summaries, manifests and gate evidence.
+docs/benchmarks/**/raw/
+docs/benchmarks/**/results/**/*.csv
+studies/**/results/**/*.csv
+
+# Account-scoped observation material is local-only, even when it contains
+# only public venue data, because it identifies a real operator session.
+docs/benchmarks/**/held-observe.json
+docs/benchmarks/**/testnet-observation.txt
+docs/benchmarks/**/benchmark-host.txt

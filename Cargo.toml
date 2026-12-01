@@ -1,0 +1,37 @@
+[workspace]
+members = ["crates/domain", "crates/engine", "crates/hyperliquid", "crates/app"]
+# Standalone evaluation workspaces keep their dependencies out of the product graph.
+exclude = ["studies"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91.1"
+publish = false
+
+[workspace.dependencies]
+mm-domain = { path = "crates/domain" }
+mm-engine = { path = "crates/engine" }
+mm-hyperliquid = { path = "crates/hyperliquid" }
+
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1.0.229", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std", "raw_value"] }
+tokio = { version = "1.54.1", default-features = false }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+webpki-roots = "1.0.12"
+
+# Development only.
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+dhat = "0.3.3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+debug = "line-tables-only"
