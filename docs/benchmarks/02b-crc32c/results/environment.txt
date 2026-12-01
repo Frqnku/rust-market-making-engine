@@ -1,0 +1,23 @@
+date_utc: 2026-12-01T21:22:55Z
+Linux 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+cargo 1.91.1 (ea2d97820 2025-10-10)
+CPU(s):                               24
+Model name:                           12th Gen Intel(R) Core(TM) i9-12950HX
+Thread(s) per core:                   2
+Core(s) per socket:                   12
+Hypervisor vendor:                    Microsoft
+L1d cache:                            576 KiB (12 instances)
+L2 cache:                             15 MiB (12 instances)
+L3 cache:                             30 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.0Gi        12Gi        36Mi       1.5Gi        14Gi
+clocksource: tsc
+load before: 5.80 1.65 0.64 1/699 51393
+data file system: /dev/sdf       ext4 1055762868 19418884 982640512   2% /
+pinned logical cpu: 2; runs: 5; snapshots: 200000; codec ops: 100000
+profile: workspace release (debug = line-tables-only, no LTO)
+binary slicing-by-8: 362971f8bafc0fc9 19050752 bytes
+binary bytewise-1KiB: 1cfafd2e46a76ac5 19047080 bytes
+load after: 2.26 1.50 0.67 1/699 51593
