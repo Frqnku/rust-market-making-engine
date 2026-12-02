@@ -1,0 +1,40 @@
+[package]
+name = "mm-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+mm-domain = { path = "../domain" }
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "order_book"
+harness = false
+
+[[bench]]
+name = "order_position"
+harness = false
+
+[[bench]]
+name = "restatement"
+harness = false
+
+[[bench]]
+name = "pricing"
+harness = false
+
+[[bench]]
+name = "inventory"
+harness = false
+
+[[bench]]
+name = "risk"
+harness = false
+
+[[bench]]
+name = "attribution"
+harness = false
