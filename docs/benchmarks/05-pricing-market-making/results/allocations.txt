@@ -1,0 +1,15 @@
+depth 5 fixed: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3736 recommendations acted on, position 0.571): 0 blocks, 0 bytes
+diagnostic formatting of one report: 7 blocks, 1651 bytes (cold path)
+persistent state: PricingEngine 976 bytes inline, 0 heap bytes
+depth 5 fixed+skew: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3767 recommendations acted on, position 0.571): 0 blocks, 0 bytes
+depth 5 dynamic: activation 8 blocks 3315 bytes; steady state 4000 decisions (3974 bid quotes, 3717 recommendations acted on, position 0): 0 blocks, 0 bytes
+depth 5 avellaneda: activation 8 blocks 3315 bytes; steady state 4000 decisions (3974 bid quotes, 4060 recommendations acted on, position 0.236): 0 blocks, 0 bytes
+depth 20 fixed: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3754 recommendations acted on, position -0.549): 0 blocks, 0 bytes
+depth 20 fixed+skew: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3771 recommendations acted on, position 0.571): 0 blocks, 0 bytes
+depth 20 dynamic: activation 8 blocks 3315 bytes; steady state 4000 decisions (3975 bid quotes, 3704 recommendations acted on, position 0): 0 blocks, 0 bytes
+depth 20 avellaneda: activation 8 blocks 3315 bytes; steady state 4000 decisions (3975 bid quotes, 4100 recommendations acted on, position 0.05): 0 blocks, 0 bytes
+depth 64 fixed: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3716 recommendations acted on, position -0.213): 0 blocks, 0 bytes
+depth 64 fixed+skew: activation 8 blocks 3315 bytes; steady state 4000 decisions (4000 bid quotes, 3691 recommendations acted on, position 0.571): 0 blocks, 0 bytes
+depth 64 dynamic: activation 8 blocks 3315 bytes; steady state 4000 decisions (3976 bid quotes, 3686 recommendations acted on, position 0): 0 blocks, 0 bytes
+depth 64 avellaneda: activation 8 blocks 3315 bytes; steady state 4000 decisions (3976 bid quotes, 4029 recommendations acted on, position 0.042): 0 blocks, 0 bytes
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s

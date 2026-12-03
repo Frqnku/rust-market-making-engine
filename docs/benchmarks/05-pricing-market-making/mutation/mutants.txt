@@ -1,0 +1,32 @@
+P5-M1~crates/domain/src/constraints.rs~            Side::Buy => Self::Down,~            Side::Buy => Self::Up,~bid rounds up instead of down
+P5-M2~crates/domain/src/constraints.rs~            Rounding::Down => atoms - remainder,~            Rounding::Down => atoms - remainder + step,~downward rounding overshoots
+P5-M3~crates/domain/src/constraints.rs~        let atoms = quantity.atoms() - quantity.atoms() % self.step.get();~        let atoms = quantity.atoms();~quantity not rounded to the lot
+P5-M4~crates/domain/src/constraints.rs~                let significant = if self.integer_exempt && significant > ATOM_DECIMALS as u32 {~                let significant = if significant > ATOM_DECIMALS as u32 {~integer exception applied regardless of the rules
+P5-M5~crates/domain/src/fair_value.rs~        let weighted = spread.atoms() as u128 * bid_quantity.atoms() as u128;~        let weighted = spread.atoms() as u128 * ask_quantity.atoms() as u128;~microprice weights swapped
+P5-M6~crates/domain/src/fair_value.rs~        floor + inexact as u128~        floor~relative distance rounded down
+P5-M7~crates/engine/src/pricing/quote.rs~        Side::Buy => price >= opposite,~        Side::Buy => price > opposite,~a bid locking the best ask counts as passive
+P5-M8~crates/engine/src/pricing/quote.rs~        (Ok(b), Ok(a)) if b >= a => (~        (Ok(b), Ok(a)) if b > a => (~locked two-sided quotes allowed
+P5-M9~crates/engine/src/pricing/quote.rs~        if !constraints.meets_min_notional(price, quantity) {~        if false {~minimum notional not enforced
+P5-M10~crates/engine/src/pricing/strategy.rs~            .checked_sub(self.shift.ceil)~            .checked_sub(self.shift.floor)~bid uses the shift floor (narrows instead of widening)
+P5-M11~crates/engine/src/pricing/strategy.rs~                let value = if deviation > 0 { bound } else { -bound };~                let value = if deviation > 0 { -bound } else { bound };~bounded skew has the wrong sign
+P5-M12~crates/engine/src/pricing/strategy.rs~        (None, VolatilityFallback::NoQuote) => Err(StrategyError::VolatilityUnavailable),~        (None, VolatilityFallback::NoQuote) => Ok(0.0),~missing volatility treated as zero
+P5-M13~crates/engine/src/pricing/strategy.rs~                SpreadCapPolicy::Suppress => return Err(StrategyError::SpreadAboveMaximum),~                SpreadCapPolicy::Suppress => (required, false),~dynamic spread maximum not enforced
+P5-M14~crates/engine/src/pricing/strategy.rs~        let half = |size: f64, term: f64| risk * size / 2.0 * ATOMS + term;~        let half = |size: f64, term: f64| risk / 2.0 * ATOMS + term + 0.0 * size;~Avellaneda-Stoikov half-spread ignores the quote size (unit-size formula)
+P5-M15~crates/engine/src/pricing/strategy.rs~        let price_variance = variance * price * price;~        let price_variance = variance;~return variance used as absolute price variance
+P5-M16~crates/engine/src/pricing/volatility.rs~        if observation.generation > anchor.generation {~        if false {~generation change does not reset the estimator
+P5-M17~crates/engine/src/pricing/volatility.rs~        if interval >= self.config.max_gap {~        if false {~long gaps do not reset the estimator
+P5-M18~crates/engine/src/pricing/volatility.rs~        if age >= self.config.max_staleness {~        if false {~stale estimates reported ready
+P5-M19~crates/engine/src/pricing/volatility.rs~        if self.samples < self.config.min_samples || elapsed < self.config.min_elapsed {~        if false {~warm-up bypassed
+P5-M20~crates/engine/src/pricing/volatility.rs~        if interval.is_zero() {~        if false {~equal receipt times not coalesced
+P5-M21~crates/engine/src/pricing/features.rs~        if age >= config.max_book_age {~        if false {~quoting freshness limit not enforced
+P5-M22~crates/engine/src/pricing/repricing.rs~    if order.status() == OrderStatus::Unknown || amend_uncertain {~    if false {~uncertain outcomes not waited for
+P5-M23~crates/engine/src/pricing/repricing.rs~    if !reason.is_risk() && age < config.min_interval {~    if age < config.min_interval {~risk-driven replacements throttled
+P5-M24~crates/engine/src/pricing/repricing.rs~        Some(denied) if recommendation.increases_exposure() => Recommendation::Withheld { denied },~        Some(denied) if false => Recommendation::Withheld { denied },~authorization denial ignored
+P5-M25~crates/engine/src/pricing/repricing.rs~        if let Some(canceling) = orders.canceling {~        if let Some(canceling) = orders.canceling.filter(|_| false) {~new order stacked on an outstanding cancellation
+P5-M26~crates/engine/src/pricing/detmath.rs~    let mut n = 13.0;~    let mut n = 7.0;~exp polynomial truncated
+P5-M27~crates/engine/src/pricing/detmath.rs~    k * LN2_HI + (two_atanh(s, 12) + correction + k * LN2_LO)~    k * LN2_HI + (two_atanh(s, 12) + k * LN2_LO)~ln_1p rounding correction dropped
+P5-M28~crates/engine/src/orders.rs~        self.occupied = self.occupied.max(plan.slot + 1);~        self.occupied = self.occupied.max(plan.slot);~bounded order iteration misses the highest slot
+P5-M29~crates/engine/src/pricing.rs~        let Some(view) = book.quotable_view(gate, now) else {~        let Some(view) = book.quotable_view(gate, now).or(None) else {~(control: equivalent rewrite, expected to survive)
+P5-M30~crates/engine/src/pricing.rs~            || trading.instrument() != self.config.instrument~            || false~trading-state instrument not checked
+P5-M31~crates/engine/src/pricing/strategy.rs~            .checked_sub(self.shift.floor)~            .checked_sub(self.shift.ceil)~ask uses the shift ceiling (narrows instead of widening)
+P5-M32~crates/engine/src/pricing/volatility.rs~        let seconds = decay * self.seconds + nanos as f64 / NANOS_PER_SECOND;~        let seconds = decay * self.seconds + nanos as f64;~elapsed time accumulated in nanoseconds (unit error)

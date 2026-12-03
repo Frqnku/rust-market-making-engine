@@ -1,0 +1,10 @@
+2026-12-03T17:12:36Z
+MINGW64_NT-10.0-26300 Ugo 3.4.6.x86_64 2023-05-18 20:39 UTC x86_64 Msys
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-pc-windows-msvc
+release: 1.91.1
+LLVM version: 21.1.2
+cargo 1.91.1 (ea2d97820 2025-10-10)

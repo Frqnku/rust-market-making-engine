@@ -1,0 +1,90 @@
+order and position scenario (offline, deterministic, BTC-PERP, quote USD)
+[01] order creation
+     A: Buy 0.01 @ 60000 → client order id 0x000000005ce000040000000000000001
+     ok   A registered
+     B: Sell 0.01 @ 60100 → client order id 0x000000005ce000040000000000000002
+     ok   B registered
+     ack 9001: OrderUpdated { status: Open, released: false }
+     ack 9002: OrderUpdated { status: Open, released: false }
+[02] exposure reservation
+     position=0 entry_cost=0 realized=0 fees=0 funding=0 reserved_buy=0.01 reserved_sell=0.01 max_position=0.01 min_position=-0.01 block=none
+     ok   both orders fully reserved
+[03] partial execution
+     fill 1 (0.004 @ 60000, fee 0.000096): Filled { status: PartiallyFilled, released: false, effect: FillEffect { closed: 0, opened: 4000, allocated_cost: Notional(0), realized: Pnl(0) } }
+     position=0.004 entry_cost=240 realized=0 fees=0.000096 funding=0 reserved_buy=0.006 reserved_sell=0.01 max_position=0.01 min_position=-0.006 block=none
+     ok   0.004 moved from reservation to position
+[04] duplicate execution
+     fill 1 again: DuplicateExecution
+     ok   duplicate changes nothing
+[05] amendment
+     amend A to 0.012 @ 60010: AmendRequested { request_id: RequestId(1) }
+     position=0.004 entry_cost=240 realized=0 fees=0.000096 funding=0 reserved_buy=0.008 reserved_sell=0.01 max_position=0.012 min_position=-0.006 block=none
+     ok   pending amendment reserves max(0.010, 0.012) - 0.004
+     amendment accepted: OrderUpdated { status: PartiallyFilled, released: false }
+     ok   A now 0.012 @ 60010
+[06] cancellation
+     cancel B requested: CancelRequested { request_id: RequestId(2) }
+     ok   a cancellation request keeps the reservation
+     cancel B confirmed (cumulative 0): OrderUpdated { status: Canceled, released: true }
+     position=0.004 entry_cost=240 realized=0 fees=0.000096 funding=0 reserved_buy=0.008 reserved_sell=0 max_position=0.012 min_position=0.004 block=none
+     ok   B released to a tombstone
+[07] delayed events
+     late ack of B: Unchanged(Stale)
+     ok   late acknowledgement is stale
+     delayed report of A (open, cumulative 0.002): OrderUpdated { status: PartiallyFilled, released: false }
+     ok   executions do not regress
+     duplicated acceptance of the amendment request: Unchanged(Duplicate)
+     ok   a repeated answer is correlated with its own request
+[08] position reduction and flip
+     C: Sell 0.01 @ 60200 → client order id 0x000000005ce000040000000000000003
+     ok   C registered
+     fill 2 (sell 0.010 @ 60200, rebate 0.0000602): Filled { status: Filled, released: true, effect: FillEffect { closed: 4000, opened: 6000, allocated_cost: Notional(240000000000000), realized: Pnl(800000000000) } }
+     position=-0.006 entry_cost=361.2 realized=0.8 fees=0.0000358 funding=0 reserved_buy=0.008 reserved_sell=0 max_position=0.002 min_position=-0.006 block=none
+     ok   closed 0.004 (+0.8 realized) and opened 0.006 short at 60200
+[09] funding
+     funding paid 0.000012345678: Funding(Applied)
+     same funding again: Funding(Duplicate)
+     ok   funding booked once
+     mid 60150.0000005: unrealized=0.299999997 net=1.099951851322; 10 s later: unrealized=unavailable (valuation price is stale (10s old))
+     ok   exact half-atom valuation; a stale valuation gives no PnL
+[10] reconciliation detection
+     venue reports position -0.005: refused: event refused (position_divergence): PositionMismatch { local: SignedQuantity(-6000), reported: SignedQuantity(-5000) }, not retained
+     new placement: refused: placement blocked: reconciliation required (position_divergence)
+     ok   divergence blocks placement
+     reconcile with position -0.006 and open order A (0.012 @ 60010, 0.004 filled): Reconciled { resolved: 0, history_verified: false, remaining: ReasonSet(position_divergence) }
+     ok   position and orders alone cannot clear a divergence
+     reconcile with the venue's complete history (2 executions, 1 funding): Reconciled { resolved: 0, history_verified: true, remaining: ReasonSet(-) }
+     ok   a verified history clears the requirement; accounting reconciled
+     position=-0.006 entry_cost=361.2 realized=0.8 fees=0.0000358 funding=-0.000012345678 reserved_buy=0.008 reserved_sell=0 max_position=0.002 min_position=-0.006 block=none
+[11] accounting restatement (Lot 04-R2)
+     D: Buy 0.004 @ 60100 → client order id 0x000000005ce000040000000000000004
+     ok   D registered
+     F: Sell 0.002 @ 60500 → client order id 0x000000005ce000040000000000000005
+     ok   F registered
+     fill 4 (D buy 0.004 @ 60100), delivered in engine order: Filled { status: Filled, released: true, effect: FillEffect { closed: 4000, opened: 0, allocated_cost: Notional(240800000000000), realized: Pnl(400000000000) } }
+     fill 3 (F sell 0.002 @ 60500), delivered in engine order: Filled { status: Filled, released: true, effect: FillEffect { closed: 0, opened: 2000, allocated_cost: Notional(0), realized: Pnl(0) } }
+     position=-0.004 entry_cost=241.4 realized=1.2 fees=0.00010808 funding=-0.000012345678 reserved_buy=0.008 reserved_sell=0 max_position=0.004 min_position=-0.004 block=none
+     reconcile with the venue-order history: refused: reconciliation failed: History(Accounting)
+     ok   an ordering divergence fails closed; reconciliation never restates
+     begin recovery: RecoveryStarted { boundary: EvidenceBoundary { recovery: RecoveryId(1), venue_sequence: 17 } }
+     new placement during recovery: refused: placement blocked: reconciliation required (accounting_divergence)
+     restate from an internally validated copy: refused: restatement refused (inconclusive): ProvenanceInsufficient
+     ok   evidence without authority never replaces accounting
+     restate from the qualified history (4 executions in venue order, 1 funding): Restated { ordinal: 2, accounting_changed: true }
+     realized 1.2 -> 1.5; entry_cost 241.4 -> 241.1; status Restated
+     position=-0.004 entry_cost=241.1 realized=1.5 fees=0.00010808 funding=-0.000012345678 reserved_buy=0.008 reserved_sell=0 max_position=0.004 min_position=-0.004 block=none
+     ok   venue-order accounting restated atomically; placement reopened
+     ok   original execution records intact (5 fill inputs journaled)
+[12] execution authorization and recovery budget (Lot 04-R3)
+     simulation session: Ok(Simulation)
+     ok   simulated-venue evidence restored simulated placement only
+     venue-connected session: Ok(Err(VenueExecutionUnavailable))
+     ok   venue-connected execution is unavailable whatever the accounting status
+     restate declaring 1,000,000 executions: refused: restatement refused (resource_exhaustion): Budget(Executions { demand: 1000000, limit: 262144 })
+     ok   oversized evidence refused at admission, before any processing
+     abandon recovery: RecoveryAbandoned
+     ok   nothing else was blocking: placement available again
+[13] deterministic replay
+     journal records: 38; replay: IDENTICAL
+     ok   replayed state and results are identical
+result: PASSED
