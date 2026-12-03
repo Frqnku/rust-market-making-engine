@@ -1,0 +1,13 @@
+kind,class,name,bytes,align_bytes
+memory,type,TradingState,1936,16
+memory,type,Order,128,16
+memory,type,Tombstone,64,16
+memory,type,ExecutionRecord,96,16
+memory,type,Input,128,16
+memory,type,Fill,112,16
+memory,type,Outcome,64,16
+memory,heap,order_manager,4407296,0
+memory,heap,position_manager,81920,0
+memory,heap,request_ledger,524288,0
+memory,heap,reconciliation,32768,0
+memory,heap,total,5046272,0

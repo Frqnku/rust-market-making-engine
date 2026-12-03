@@ -1,0 +1,3 @@
+R3-M2~crates/engine/src/trading/restatement.rs~        if evidence.boundary.venue_sequence != open.venue_sequence {~        if false {~evidence sequence not compared with the recorded boundary
+R3-M17~crates/engine/src/trading.rs~                | Self::PositionObservation(_)\n                | Self::Retry { .. }~                | Self::PositionObservation(_)~retries do not advance the venue sequence
+R3-M21~crates/engine/src/trading/restatement.rs~            && state.position.funding_watermark() >= self.position.funding_watermark()\n~\n~candidate watermark verification removed (defense in depth)

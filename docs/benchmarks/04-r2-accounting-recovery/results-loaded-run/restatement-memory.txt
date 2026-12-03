@@ -1,0 +1,9 @@
+live state heap_bytes: 5046272 (TradingState inline 1776 B, RestatementEvidence inline 160 B)
+stale restatement refusal: 0 blocks, 0 bytes; abandon and begin recovery: 0 blocks
+restatement n=1000: evidence history 96000 bytes; qualification 3 blocks, 112000 bytes, peak above live 112000; restatement 20 blocks, 5160048 bytes, peak above live 5080048; heap_bytes after 5046272
+after restatement n=1000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=10000: evidence history 960000 bytes; qualification 3 blocks, 1120000 bytes, peak above live not attributable; restatement 20 blocks, 6168048 bytes, peak above live 5368048; heap_bytes after 5046272
+after restatement n=10000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=100000: evidence history 9600000 bytes; qualification 3 blocks, 11200000 bytes, peak above live 11200000; restatement 20 blocks, 16248048 bytes, peak above live not attributable; heap_bytes after 5046272
+after restatement n=100000: 10001 steady-state inputs, 0 blocks, 0 bytes
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s

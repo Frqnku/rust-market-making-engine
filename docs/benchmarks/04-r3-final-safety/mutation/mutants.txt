@@ -1,0 +1,24 @@
+R3-M1~crates/engine/src/trading/restatement.rs~        if open.venue_sequence != self.venue_sequence {~        if false {~boundary not invalidated by an intervening venue fact
+R3-M2~crates/engine/src/trading/restatement.rs~        if evidence.boundary.venue_sequence != open.venue_sequence {~        if false {~evidence sequence not compared with the recorded boundary
+R3-M3~crates/engine/src/trading/authorization.rs~            (HistoryProvenance::InternallyValidated, _) => EvidenceAuthority::Unauthoritative,~            (HistoryProvenance::InternallyValidated, _) => EvidenceAuthority::Authoritative,~internally validated evidence treated as authoritative
+R3-M4~crates/engine/src/trading/authorization.rs~            (HistoryProvenance::SimulatedVenue, Self::Venue) => EvidenceAuthority::Inadmissible,~            (HistoryProvenance::SimulatedVenue, Self::Venue) => EvidenceAuthority::Authoritative,~simulated-venue evidence admitted in a venue session
+R3-M5~crates/engine/src/trading.rs~            ExecutionMode::Venue => Err(AuthorizationDenied::VenueExecutionUnavailable),~            ExecutionMode::Venue => Ok(ExecutionMode::Venue),~venue-connected mode authorizes placement
+R3-M6~crates/engine/src/trading/restatement.rs~            EventResolution::OutOfScope~            EventResolution::Invalid~out-of-scope funding classified invalid
+R3-M7~crates/engine/src/trading/restatement.rs~                    && fill.fee == e.fee~                    && true~fee ignored when classifying a retained fill
+R3-M8~crates/engine/src/reconciliation.rs~        covered[ReconciliationReason::CurrencyMismatch as usize] = 0;~        let _ = foreign;~lost foreign-currency events resolved by a settlement-currency history
+R3-M9~crates/engine/src/trading/restatement.rs~            let footprint = self.admit_budget(evidence)?;~            let footprint = self.admit_budget(evidence).unwrap_or_default();~restatement budget not enforced
+R3-M10~crates/engine/src/trading.rs~        if evidence.venue_sequence != self.venue_sequence {~        if false {~reconciliation evidence staleness not checked
+R3-M11~crates/engine/src/trading.rs~        if authority == EvidenceAuthority::Authoritative {~        if true {~reconciliation resolves with unauthoritative evidence
+R3-M12~crates/engine/src/trading.rs~                        if event.is_financial() {~                        if false {~snapshot reconciliation resolves financial events
+R3-M13~crates/engine/src/reconciliation.rs~        *unbacked = unbacked.saturating_add(1);\n    }\n\n    fn lose~        *unbacked = unbacked.wrapping_add(1);\n    }\n\n    fn lose~unbacked obligation count wraps
+R3-M14~crates/engine/src/reconciliation.rs~        self.unresolved.len() < self.limit && self.next_id < u64::MAX~        self.unresolved.len() < self.limit~retained-event identities may wrap
+R3-M15~crates/engine/src/trading.rs~                None => self.sequence_exhausted = true,~                None => {}~venue sequence exhaustion not latched
+R3-M16~crates/engine/src/trading/restatement.rs~        let next = match self.recoveries.checked_add(1) {~        let next = match Some(self.recoveries.wrapping_add(1)) {~recovery identities wrap
+R3-M18~crates/engine/src/journal.rs~        if bytes > available {~        if false {~journal memory budget not enforced
+R3-M19~crates/engine/src/trading/budget.rs~            execution_slots: len(history.executions.capacity()),~            execution_slots: len(history.executions.len()),~budget counts length instead of allocated capacity
+R3-M20~crates/engine/src/position.rs~        self.ledger.watermark = match (previous, self.ledger.watermark) {\n            (Some(a), Some(b)) => Some(a.max(b)),~        self.ledger.watermark = match (previous, self.ledger.watermark) {\n            (Some(_), Some(b)) => Some(b),~restatement may lower the funding watermark
+R3-M21~crates/engine/src/trading/restatement.rs~            && state.position.funding_watermark() >= self.position.funding_watermark()\n~\n~candidate watermark verification removed (defense in depth)
+R3-M22~crates/engine/src/trading.rs~    fn place(&mut self, params: OrderParams) -> Result<Outcome, ProcessError> {\n        self.authorize()?;~    fn place(&mut self, params: OrderParams) -> Result<Outcome, ProcessError> {~placement not authorized
+R3-M23~crates/engine/src/trading/restatement.rs~                if class.fails_closed() {~                if false {~contradictions no longer fail closed
+R3-M24~crates/engine/src/trading/restatement.rs~            | Self::SequenceExhausted => RefusalClass::ResourceExhaustion,~            | Self::SequenceExhausted => RefusalClass::Contradiction,~resource exhaustion classified as contradiction
+R3-M17~crates/engine/src/trading.rs~            Self::Execution(_) | Self::Funding(_) | Self::PositionObservation(_) | Self::Retry { .. }~            Self::Execution(_) | Self::Funding(_) | Self::PositionObservation(_)~retries do not advance the venue sequence

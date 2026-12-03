@@ -1,0 +1,22 @@
+test d2_retained_fill_absent_from_unauthenticated_history_is_invalidated ... FAILED
+test d5c_unattributed_snapshot_resolves_non_financial_events ... FAILED
+test d5a_reconciliation_history_clears_unrelated_obligations ... FAILED
+test d6_abandon_recovery_keeps_obligations ... ok
+test d5b_out_of_scope_funding_is_resolved_as_invalid ... FAILED
+test d1_internally_validated_history_reopens_placement ... FAILED
+test d3_relabeled_evidence_bypasses_the_boundary ... FAILED
+test d4_recovery_memory_has_no_operational_budget ... FAILED
+---- d2_retained_fill_absent_from_unauthenticated_history_is_invalidated stdout ----
+thread 'd2_retained_fill_absent_from_unauthenticated_history_is_invalidated' (29752) panicked at crates\engine\tests\r3_reproduction.rs:103:5:
+absence from unauthenticated history proves nothing
+thread 'd5c_unattributed_snapshot_resolves_non_financial_events' (22640) panicked at crates\engine\tests\r3_reproduction.rs:242:5:
+thread 'd5a_reconciliation_history_clears_unrelated_obligations' (30504) panicked at crates\engine\tests\r3_reproduction.rs:191:5:
+unauthenticated evidence cleared -
+thread 'd5b_out_of_scope_funding_is_resolved_as_invalid' (37700) panicked at crates\engine\tests\r3_reproduction.rs:214:5:
+thread 'd1_internally_validated_history_reopens_placement' (11388) panicked at crates\engine\tests\r3_reproduction.rs:78:5:
+unauthenticated evidence must not authorize placement: Ok(Placed { handle: OrderHandle { index: 0, generation: 1 }, client_id: ClientOrderId(29194425489332055107365240834) })
+thread 'd3_relabeled_evidence_bypasses_the_boundary' (29720) panicked at crates\engine\tests\r3_reproduction.rs:134:5:
+thread 'd4_recovery_memory_has_no_operational_budget' (21460) panicked at crates\engine\tests\r3_reproduction.rs:154:5:
+evidence beyond an operational budget must be refused before processing: Ok(Restated { ordinal: 1, accounting_changed: true })
+    d2_retained_fill_absent_from_unauthenticated_history_is_invalidated
+test result: FAILED. 1 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s

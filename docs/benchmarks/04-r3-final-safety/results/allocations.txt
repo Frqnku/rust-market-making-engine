@@ -1,0 +1,8 @@
+initialization (default capacities): 16 blocks, 5046272 bytes; heap_bytes() reports 5046272 bytes
+inline sizes: TradingState 1936 B, Order 128 B, Input 128 B, Outcome 64 B, Fill 112 B
+steady state: 249972 inputs over 24997 cycles: 0 blocks, 0 bytes; released 33333, tombstones evicted 29237, execution identities evicted 16949, fills 33333, fundings 25000
+fault transition: 0 blocks; snapshot evidence construction 1 blocks, 320 bytes; snapshot verification 0 blocks, 0 bytes
+history verification of 1,000 executions (cold path): 3 blocks, 96000 bytes
+journal: initialization 17 blocks, 5193728 bytes; 1,000 appends and inputs 0 blocks
+diagnostic formatting of one line: 6 blocks, 386 bytes (position=0.000004 entry_cost=0.243986285715 realized=0.075009285715 fees=0.000000166635 funding=-0.000000000012 client=0x00000000012345670000000000000001)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

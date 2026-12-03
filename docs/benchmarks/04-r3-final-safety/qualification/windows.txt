@@ -1,0 +1,67 @@
+== environment
+2026-12-03T09:27:43Z
+Microsoft Windows [version 10.0.26300.9974]
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-pc-windows-msvc
+release: 1.91.1
+LLVM version: 21.1.2
+cargo 1.91.1 (ea2d97820 2025-10-10)
+== fmt
+fmt: pass
+== check
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+== clippy
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s
+== test
+TOTAL passed 414 failed 0 ignored 1
+== model output
+6597 refusals, 153 verified reconciliations, 133 fail-closed, 133 restatements equal to the venue-order reference, 528 insufficient or stale restatements refused without effect
+30498 records; 4 seeds verified against venue order, 20 fail-closed on input order then restated (20 restatements equal to the venue-order reference); 26 foreign answers checked
+== release build
+    Finished `release` profile [optimized + debuginfo] target(s) in 4.95s
+== crc baseline
+crc baseline: passed 86 failed 0 ignored 1
+== allocations (release)
+depth 64: 2000 applications 0 blocks; queries 0 blocks; diagnostic formatting 20 blocks, 822 bytes per line
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+initialization (default capacities): 16 blocks, 5046272 bytes; heap_bytes() reports 5046272 bytes
+inline sizes: TradingState 1936 B, Order 128 B, Input 128 B, Outcome 64 B, Fill 112 B
+steady state: 249972 inputs over 24997 cycles: 0 blocks, 0 bytes; released 33333, tombstones evicted 29237, execution identities evicted 16949, fills 33333, fundings 25000
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+stale restatement refusal: 0 blocks, 0 bytes; abandon and begin recovery: 0 blocks
+restatement n=1000: evidence history 96000 bytes; qualification 3 blocks, 112000 bytes, peak above live 112000; restatement 20 blocks, 5160208 bytes, peak above live 5080208; heap_bytes after 5046272
+model n=1000: evidence 96160 bytes, qualification 767360 bytes, candidate 5048208 bytes, working 5912224 bytes; measured restatement 5160208 bytes (0.887 of the model)
+after restatement n=1000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=10000: evidence history 960000 bytes; qualification 3 blocks, 1120000 bytes, peak above live not attributable; restatement 20 blocks, 6168208 bytes, peak above live 5368208; heap_bytes after 5046272
+model n=10000: evidence 960160 bytes, qualification 1775360 bytes, candidate 5048208 bytes, working 7784224 bytes; measured restatement 6168208 bytes (0.904 of the model)
+after restatement n=10000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=100000: evidence history 9600000 bytes; qualification 3 blocks, 11200000 bytes, peak above live 11200000; restatement 20 blocks, 16248208 bytes, peak above live not attributable; heap_bytes after 5046272
+model n=100000: evidence 9600160 bytes, qualification 11855360 bytes, candidate 5048208 bytes, working 26504224 bytes; measured restatement 16248208 bytes (0.961 of the model)
+after restatement n=100000: 10001 steady-state inputs, 0 blocks, 0 bytes
+oversized evidence n=300000 (28800160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+oversized evidence n=1000000 (96000160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+== scenario
+exit 0
+scenario: identical to fixture
+     journal records: 38; replay: IDENTICAL
+     ok   replayed state and results are identical
+result: PASSED
+== golden capture
+QUALIFIED crates/app/tests/fixtures/golden-v2.mmcap
+exit 0
+== benches build
+  Executable benches\restatement.rs (target\release\deps\restatement-8146ed542d6afd56.exe)
+== dependencies
+mm-engine v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\engine)
+└── mm-domain v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\domain)
+mm-domain v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\domain)
+== lockfile and golden hashes
+262875ce5eeebd50cebb3d07a5e648d07a3b3577077c5cdc797dfe6e1847ab87 *Cargo.lock
+82957d3fd966bc489d7f2811bcb03c3089b71563c92fd457fc6c7cf36caa8347 *crates/app/tests/fixtures/golden-v2.mmcap
+142
+== forbidden constructs in mm-domain and mm-engine sources
+(end)

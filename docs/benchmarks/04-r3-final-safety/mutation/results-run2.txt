@@ -1,0 +1,4 @@
+R3-M2~evidence sequence not compared with the recorded boundary~DETECTED~evidence_labeled_with_another_sequence_than_the_boundary_is_stale 
+R3-M17~retries do not advance the venue sequence~DETECTED~every_venue_fact_invalidates_the_boundary_and_commands_do_not 
+R3-M21~candidate watermark verification removed (defense in depth)~SURVIVED~
+DONE

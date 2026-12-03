@@ -1,0 +1,14 @@
+live state heap_bytes: 5046272 (TradingState inline 1936 B, RestatementEvidence inline 160 B)
+stale restatement refusal: 0 blocks, 0 bytes; abandon and begin recovery: 0 blocks
+restatement n=1000: evidence history 96000 bytes; qualification 3 blocks, 112000 bytes, peak above live 112000; restatement 20 blocks, 5160208 bytes, peak above live 5080208; heap_bytes after 5046272
+model n=1000: evidence 96160 bytes, qualification 767360 bytes, candidate 5048208 bytes, working 5912224 bytes; measured restatement 5160208 bytes (0.887 of the model)
+after restatement n=1000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=10000: evidence history 960000 bytes; qualification 3 blocks, 1120000 bytes, peak above live not attributable; restatement 20 blocks, 6168208 bytes, peak above live 5368208; heap_bytes after 5046272
+model n=10000: evidence 960160 bytes, qualification 1775360 bytes, candidate 5048208 bytes, working 7784224 bytes; measured restatement 6168208 bytes (0.904 of the model)
+after restatement n=10000: 10001 steady-state inputs, 0 blocks, 0 bytes
+restatement n=100000: evidence history 9600000 bytes; qualification 3 blocks, 11200000 bytes, peak above live 11200000; restatement 20 blocks, 16248208 bytes, peak above live not attributable; heap_bytes after 5046272
+model n=100000: evidence 9600160 bytes, qualification 11855360 bytes, candidate 5048208 bytes, working 26504224 bytes; measured restatement 16248208 bytes (0.961 of the model)
+after restatement n=100000: 10001 steady-state inputs, 0 blocks, 0 bytes
+oversized evidence n=300000 (28800160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+oversized evidence n=1000000 (96000160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s

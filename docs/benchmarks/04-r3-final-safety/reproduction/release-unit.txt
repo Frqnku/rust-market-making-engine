@@ -1,0 +1,4 @@
+test reconciliation::r3_reproduction::d7_unbacked_obligation_count_cannot_wrap_to_zero ... FAILED
+thread 'reconciliation::r3_reproduction::d7_unbacked_obligation_count_cannot_wrap_to_zero' (7288) panicked at crates\engine\src\reconciliation.rs:581:9:
+assertion failed: r.required().contains(ReconciliationReason::PositionDivergence)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
