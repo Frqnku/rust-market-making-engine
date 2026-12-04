@@ -1,0 +1,5 @@
+262875ce5eeebd50cebb3d07a5e648d07a3b3577077c5cdc797dfe6e1847ab87  Cargo.lock
+82957d3fd966bc489d7f2811bcb03c3089b71563c92fd457fc6c7cf36caa8347  crates/app/tests/fixtures/golden-v2.mmcap
+7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf  crates/app/tests/fixtures/order-scenario.txt
+824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c  crates/app/tests/fixtures/pricing-scenario.txt
+694b1e7d7899963e02d403599f8526c1a6b4b5e223ca6f413ef2253095af935e  crates/engine/tests/fixtures/pricing-vectors.txt
