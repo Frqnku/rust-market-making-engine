@@ -1,0 +1,19 @@
+Windows-11-10.0.26300-SP0
+Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+not pinned
+5 release processes per workload
+10000 samples per risk row, 1000 risk warmup iterations
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-pc-windows-msvc
+release: 1.91.1
+LLVM version: 21.1.2
+risk binary SHA256 12ec4dd6e17026861f0f7f38bc5cc7022318e3f10dc2e553992769e8ec88e5ad
+inventory binary SHA256 d2e945f9e044dedf9ee774d07e0243159050df2e27c4dc8e5d9b3f92814b56f6
+pricing binary SHA256 78a18a8a520c5178a1c58ee82874a13db4ae3bc47753a70af7d9f4074c55223e
+order_position binary SHA256 a59f51b6f6f7fbb414f02885eef9892874e73b992e778e16673805cc71d8ad71
+baseline-inventory binary SHA256 540c4513d3b9cef4215054a5e79a47013fde4dbaf3634e948f939682dc9070d6
+baseline-pricing binary SHA256 f2038fc10345fdadd02b87b7d99ef161e5f073e662fb65307b3fe37e5eb501f4
+baseline-order_position binary SHA256 a17e0a83ec3b87a8a602eb72f4ba66b94d83351a1b7204f5c20a4272442155db

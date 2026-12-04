@@ -1,0 +1,19 @@
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+model name	: 12th Gen Intel(R) Core(TM) i9-12950HX
+logical CPU 0
+5 release processes per workload
+10000 samples per risk row, 1000 risk warmup iterations
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-unknown-linux-gnu
+release: 1.91.1
+LLVM version: 21.1.2
+risk binary SHA256 0a5426424f2ba0656e4b6979d4f89eb447a1727554807b13ab1287d8d863f189
+inventory binary SHA256 abd2fd0f5cfeec68398e7fe9aac5e951e72d3a344614efe9d6feef1f66a30378
+pricing binary SHA256 279e1e80a338461535b29b2016121c3994e3c65b31337445f73ecf19d60bafaa
+order_position binary SHA256 8f689cd3a9e8c50a354f7b0823dbb1af0781422ee633f9efcad62c4fc6bf0f6f
+baseline-inventory binary SHA256 dcdc926da2503a285d2019ddaad39b1607ad4af22b139cdee9968aacf9c3d3cd
+baseline-pricing binary SHA256 77438b55491da2fe6ffa02209be32fc7177448a7f0c5f862ffd0c9dd95e54490
+baseline-order_position binary SHA256 c323effabf038ffe86aa46d5876ab5f6743e55ddd2729dfbab8b8dbf799939fd
