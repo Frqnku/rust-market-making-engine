@@ -1,0 +1,13 @@
+mainnet_environment DETECTED
+mainnet_signing_source DETECTED
+nonce_reuse DETECTED
+obsolete_account_scope DETECTED
+journal_ignores_sync_error DETECTED
+skip_frame_crc DETECTED
+accept_incomplete_body DETECTED
+permit_deadline_equality DETECTED
+trust_foreign_receipt DETECTED
+lose_unknown_on_replay DETECTED
+lose_fill_on_replay DETECTED
+lose_sticky_halt_on_replay DETECTED
+automatic_startup_activation DETECTED

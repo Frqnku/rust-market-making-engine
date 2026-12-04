@@ -1,0 +1,13 @@
+﻿added crates/app/src/execution_identity.rs
+added crates/hyperliquid/src/signed_transport.rs
+changed crates/app/benches/execution.rs
+changed crates/app/src/execution_journal.rs
+changed crates/app/src/execution_scenario.rs
+changed crates/app/src/lib.rs
+changed crates/engine/src/risk/permit.rs
+changed crates/hyperliquid/src/exchange.rs
+changed crates/hyperliquid/src/lib.rs
+unchanged a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae Cargo.lock
+unchanged 611a57ab7b2033a7f24207f8aab0d5f5063e46835097aa73f248fb2f04253277 Cargo.toml
+unchanged 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c rust-toolchain.toml
+unchanged 82957d3fd966bc489d7f2811bcb03c3089b71563c92fd457fc6c7cf36caa8347 crates/app/tests/fixtures/golden-v2.mmcap

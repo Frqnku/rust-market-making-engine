@@ -1,0 +1,13 @@
+﻿fmt 0
+check 0
+clippy 101
+test 101
+release 0
+bench-build 0
+allocations 0
+crc-baseline 0
+crash 0
+faults 0
+transport 0
+signing 0
+dependency-tree 0

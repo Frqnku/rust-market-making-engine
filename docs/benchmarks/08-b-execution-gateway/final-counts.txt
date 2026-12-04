@@ -1,0 +1,10 @@
+﻿windows-msvc tests=574 ignored=2 checks=33 execution_mutations=20/20 risk_mutations=35/35
+windows-msvc pretrade_passed median_mean_ns=245.29 median_p99_ns=300
+windows-msvc reserve_and_issue median_mean_ns=411.02 median_p99_ns=800
+windows-msvc permit_revalidation median_mean_ns=45.18 median_p99_ns=100
+windows-msvc consume median_mean_ns=182.47 median_p99_ns=500
+linux-wsl tests=574 ignored=2 checks=33 execution_mutations=20/20 risk_mutations=35/35
+linux-wsl pretrade_passed median_mean_ns=350.39 median_p99_ns=684
+linux-wsl reserve_and_issue median_mean_ns=652.80 median_p99_ns=2476
+linux-wsl permit_revalidation median_mean_ns=61.15 median_p99_ns=108
+linux-wsl consume median_mean_ns=283.47 median_p99_ns=2019

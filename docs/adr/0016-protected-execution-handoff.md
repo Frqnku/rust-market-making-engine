@@ -1,0 +1,13 @@
+# ADR 0016 Protected execution handoff
+
+Status: implemented for offline qualification. Testnet execution stays held. Supersedes the Lot 08-A assumption that replay can repeat final authorization at the durable marker. [ADR 0015](0015-durable-execution-boundary.md)
+
+The risk writer remains the sole owner of orders, reservations and accounting. The coordinator derives the wire action from the writer's exact reservation. It validates the durable intent receipt before signing and commits the signing digest and expiry before final risk revalidation. The linearization point is the last generation sample and permit consumption by the local writer. A request may reach the venue after local state changes. A surviving marker conservatively represents possible delivery, including a process loss before the transport call.
+
+Keep Testnet signing, simulated handoff, durable acknowledgement and account evidence as separate capabilities. The Testnet route requires a sealed `VenueExecutionPermit`. Its issuer requires an account-scoped financial attestation and explicit activation. Lot 08-C must establish the provenance and freshness needed for that issuer.
+
+Venue amendments remain disabled. Submit a sequential replacement only after qualified terminal cancellation, settlement of the original reservation and independent authorization of the new order. The new intent uses a new nonce and client identity. The offline fake amendment and SDK signing fixture preserve their existing coverage. Hyperliquid documents modification as a cancel and place interaction without establishing the engine's atomic amendment assumptions. [Exchange endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint)
+
+Use independent ordinary and emergency HTTP queues and connection pools. A blocked ordinary call can leave a protected cancellation worker available. All records still share one ordered filesystem journal. Its logical emergency capacity protects admission from ordinary exhaustion. A stalled or failed filesystem can stop all durable handoffs.
+
+Keep individual WAL synchronization. The raw batching comparison exercises shared storage synchronization at batch sizes 4 and 16 with zero intentional fill wait. Production batching also needs per-group failure semantics, queue scheduling and an emergency promotion policy. Consider it with storage qualification in Lot 11. Keep the existing frame format and extend the explicit payload variants. A segmented log would require publication and continuity proofs across files. The current bounded single-file log leaves rotation and compaction open.
