@@ -1,0 +1,14 @@
+2026-12-04T08:25:50.229471+00:00
+Windows-11-10.0.26300-SP0
+Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+logical CPUs 24; not pinned; 5 runs; 10000 operations
+release profile, inventory warm-up 5000 calls per row; 512 primitive inputs
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-pc-windows-msvc
+release: 1.91.1
+LLVM version: 21.1.2
+inventory binary SHA256 636e820565ece074c91ecb98f69a2395b06ddc16d0e910fa2b46c3a29bc9922c 470016 bytes
+baseline-inventory binary SHA256 540c4513d3b9cef4215054a5e79a47013fde4dbaf3634e948f939682dc9070d6 464896 bytes

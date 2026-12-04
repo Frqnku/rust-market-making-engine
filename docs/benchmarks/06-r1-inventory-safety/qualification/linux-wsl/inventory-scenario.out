@@ -1,0 +1,62 @@
+Lot 06 offline inventory scenario. Quantities and prices in atoms.
+[01] neutral q=0 target=0 reserved=0/0 worst=0/0 capacity=100000/80000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=0/0 ppm shift=0..0 atoms desired=0 unwind=Normal
+     quote=99995000000x20000/100005000000x20000 plan=place/place valued
+[02] long accumulation q=20000 target=0 reserved=0/0 worst=20000/20000 capacity=80000/100000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=58171/0 ppm shift=116342..116342 atoms desired=0 unwind=Normal
+     quote=99995000000x19060/100004000000x20000 plan=place/place valued
+[03] nonlinear long skew q=45000 target=0 reserved=0/0 worst=45000/45000 capacity=55000/125000 actual=Elevated/Neutral projected=Elevated/Neutral accounting=Provisional
+     pressure=238226/0 ppm shift=476452..476452 atoms desired=0 unwind=Normal
+     quote=99995000000x16180/100004000000x22380 plan=place/place valued
+[04] unacknowledged buy exposure q=45000 target=0 reserved=20000/0 worst=65000/45000 capacity=35000/125000 actual=Elevated/Neutral projected=Elevated/Neutral accounting=Provisional
+     pressure=457062/0 ppm shift=914124..914124 atoms desired=0 unwind=Normal
+     quote=99995000000x12680/100004000000x24570 plan=wait/place valued
+[05] partial fill q=55000 target=0 reserved=10000/0 worst=65000/55000 capacity=35000/135000 actual=Elevated/Neutral projected=Elevated/Neutral accounting=Provisional
+     pressure=457062/0 ppm shift=914124..914124 atoms desired=0 unwind=Normal
+     quote=99995000000x12680/100004000000x24570 plan=wait/place valued
+[06] pending cancel retains exposure q=55000 target=0 reserved=10000/0 worst=65000/55000 capacity=35000/135000 actual=Elevated/Neutral projected=Elevated/Neutral accounting=Provisional
+     pressure=457062/0 ppm shift=914124..914124 atoms desired=0 unwind=Normal
+     quote=99995000000x12680/100004000000x24570 plan=wait/place valued
+[07] cancel confirmed q=55000 target=0 reserved=0/0 worst=55000/55000 capacity=45000/135000 actual=Elevated/Neutral projected=Elevated/Neutral accounting=Provisional
+     pressure=339334/0 ppm shift=678668..678668 atoms desired=0 unwind=Normal
+     quote=99995000000x14570/100004000000x23390 plan=place/place valued
+[08] pending amendment reserves larger size q=55000 target=0 reserved=40000/0 worst=95000/55000 capacity=5000/135000 actual=Elevated/Neutral projected=Critical/Neutral accounting=Provisional
+     pressure=909971/0 ppm shift=1819942..1819942 atoms desired=0 unwind=CriticalReduction
+     quote=inventory_reduction/100003000000x29090 plan=cancel/place valued
+[09] uncertain amendment blocks quoting q=55000 target=0 reserved=40000/0 worst=95000/55000 capacity=5000/135000 actual=Elevated/Neutral projected=Critical/Neutral accounting=Provisional
+     policy=TradingBlocked(UncertainOutcomes(1))
+     quote=inventory_unavailable/inventory_unavailable plan=cancel/suppress valued
+[10] critical long with passive unwinding q=90000 target=0 reserved=0/0 worst=90000/90000 capacity=10000/170000 actual=Critical/Neutral projected=Critical/Neutral accounting=Provisional
+     pressure=824098/0 ppm shift=1648196..1648196 atoms desired=0 unwind=CriticalReduction
+     quote=inventory_reduction/100003000000x28240 plan=suppress/place valued
+[11] long boundary breach q=110000 target=0 reserved=0/0 worst=110000/110000 capacity=0/190000 actual=Breached/Neutral projected=Breached/Neutral accounting=Provisional
+     pressure=1000000/0 ppm shift=2000000..2000000 atoms desired=0 unwind=CriticalReduction
+     quote=inventory_reduction/100002000000x30000 plan=suppress/place valued
+[12] inventory reduction q=80000 target=0 reserved=0/0 worst=80000/80000 capacity=20000/160000 actual=Critical/Neutral projected=Critical/Neutral accounting=Provisional
+     pressure=664818/0 ppm shift=1329636..1329636 atoms desired=0 unwind=CriticalReduction
+     quote=inventory_reduction/100003000000x26640 plan=suppress/place valued
+[13] return to neutral q=0 target=0 reserved=0/0 worst=0/0 capacity=100000/80000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=0/0 ppm shift=0..0 atoms desired=0 unwind=Normal
+     quote=99996000000x20000/100004000000x20000 plan=place/place valued
+[14] short accumulation q=-20000 target=0 reserved=0/0 worst=-20000/-20000 capacity=120000/60000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=0/80000 ppm shift=-160000..-160000 atoms desired=0 unwind=Normal
+     quote=99996000000x20000/100005000000x18960 plan=place/place valued
+[15] nonlinear short skew q=-40000 target=0 reserved=0/0 worst=-40000/-40000 capacity=140000/40000 actual=Neutral/Elevated projected=Neutral/Elevated accounting=Provisional
+     pressure=0/279999 ppm shift=-559998..-559998 atoms desired=0 unwind=Normal
+     quote=99996000000x21390/100005000000x16360 plan=place/place valued
+[16] critical short q=-65000 target=0 reserved=0/0 worst=-65000/-65000 capacity=165000/15000 actual=Neutral/Critical projected=Neutral/Critical accounting=Provisional
+     pressure=0/680000 ppm shift=-1360000..-1360000 atoms desired=0 unwind=CriticalReduction
+     quote=99997000000x23400/inventory_reduction plan=place/suppress valued
+[17] short unwind to neutral q=0 target=0 reserved=0/0 worst=0/0 capacity=100000/80000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=0/0 ppm shift=0..0 atoms desired=0 unwind=Normal
+     quote=99996000000x20000/100004000000x20000 plan=place/place valued
+[18] stale book with live sell q=0 target=0 reserved=0/20000 worst=0/-20000 capacity=100000/60000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     pressure=0/80000 ppm shift=-160000..-160000 atoms desired=0 unwind=Normal
+     quote=book_not_quotable/book_not_quotable plan=suppress/cancel valuation unavailable
+[19] reconciliation block q=0 target=0 reserved=0/20000 worst=0/-20000 capacity=100000/60000 actual=Neutral/Neutral projected=Neutral/Neutral accounting=Provisional
+     policy=TradingBlocked(ReconciliationRequired(ReasonSet(position_divergence)))
+     quote=inventory_unavailable/inventory_unavailable plan=suppress/cancel valued
+venue authorization=Err(VenueExecutionUnavailable) simulated registration=Err(VenueExecutionUnavailable)
+analytics=Ok(InventoryMetrics { peak_absolute_atoms: 110000, outside_neutral_ns: 14000000000, critical_ns: 6000000000, absolute_atom_ns: 790000000000000, turnover_atoms: 350000, accumulated_atoms: 175000, reduced_atoms: 175000, directional_age_ns: 0 })
+inventory config=e57da81bffc24403 combined=56c228c5a60081d9
+decision fingerprint=047689dc7003886d result=PASS

@@ -1,0 +1,14 @@
+2026-12-04T08:26:43.362053+00:00
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+model name	: 12th Gen Intel(R) Core(TM) i9-12950HX
+logical CPUs 24; logical CPU 0; 5 runs; 10000 operations
+release profile, inventory warm-up 5000 calls per row; 512 primitive inputs
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-unknown-linux-gnu
+release: 1.91.1
+LLVM version: 21.1.2
+inventory binary SHA256 d40e4c6ad29ba61556b1f4e6b3417129e4a127f9da5a9e1be275d119067879dd 5297912 bytes
+baseline-inventory binary SHA256 1b972ed1ef090ff829ce0a7692058ad7639263700e5de0093e15da4a0397c3eb 5282824 bytes

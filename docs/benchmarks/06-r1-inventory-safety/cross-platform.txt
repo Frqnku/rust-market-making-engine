@@ -1,0 +1,4 @@
+inventory scenario SHA-256 7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+pricing scenario SHA-256 824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c
+order scenario SHA-256 7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf
+Cross-platform model and replay fingerprints: 5ea7b7a7e1764358, 70149688acc9d936
