@@ -1,0 +1,167 @@
+# windows-msvc vs linux-wsl
+
+## Fingerprints
+MATCH accounting-oracle EQUAL: 72 vectors, 0 mismatches
+MATCH b2 async_cut=HandoffPending sent=0 retained=1 uncertain=1
+MATCH b2 async_cut=IntentPending sent=0 retained=0 uncertain=0
+MATCH b2 async_cut=SigningPending sent=0 retained=0 uncertain=0
+MATCH b2 async_cut=TransportCapacity sent=0 retained=1 uncertain=1
+MATCH b2 identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+MATCH b2 identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+MATCH b2 identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+MATCH b2 identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+MATCH b2 identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+MATCH b2 identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+MATCH b2 identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+MATCH b2 identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+MATCH b2 identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+MATCH b2 identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+MATCH b2 identity_cut=torn_range refused=1
+MATCH b2-model 4 asynchronous writer cuts, 10 repeated crash recoveries, one torn range and 17 model configurations match
+MATCH cargo_lock_sha256 a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae
+MATCH crash identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+MATCH crash identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+MATCH crash identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+MATCH crash identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+MATCH crash identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+MATCH crash identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+MATCH crash identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+MATCH crash identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+MATCH crash identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+MATCH crash identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+MATCH crash identity_cut=torn_range refused=1
+MATCH determinism inventory_scenario_sha256=7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+MATCH determinism pricing determinism digest: 5ea7b7a7e1764358
+MATCH determinism risk_scenario_sha256=da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+MATCH inventory-oracle 291 independent inventory vectors
+MATCH pricing-oracle vectors: as 1000, exp 3000, fixed 500, ln1p 3000, micro 500, norm 6000, relceil 500, vol 60 | worst: exp 0.990 ulp, ln1p 2.587 ulp, vol 7.50e-16 relative, as 4.88e-16 relative; near-boundary roundings 0 | EQUAL: 14560 vectors, 0 mismatches
+MATCH probe b3_probe=durable_prefix case=cancel_after_fill admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+MATCH probe b3_probe=durable_prefix case=cancel_after_market admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+MATCH probe b3_probe=durable_prefix case=place_after_account admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+MATCH probe b3_probe=durable_prefix case=place_after_market admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+MATCH probe b3_probe=fact_exhaustion timers_accepted=91 refusal=Risk(JournalFull) timeout_attempts=[Err("Risk(JournalFull)"), Err("Risk(JournalFull)"), Err("Risk(JournalFull)")] writer_ordinals_used=3 still_inflight=true uncertain_orders=0 reconstruct=Err("State(\"settle pending handoff before writer reconstruction\")") halt=Ok(Some(Observed)) reopen_attempts=[Err("Risk(JournalFull)"), Err("Risk(JournalFull)")] frames_appended_by_reopen=[(Response, Ordinary), (Response, Ordinary)]
+MATCH probe b3_probe=lost_fill live_position=230 durable_position=230 lost_position=0 venue_reconcile=Some(Trading(Err(Reconcile(PositionMismatch { local: SignedQuantity(0), reported: SignedQuantity(230) })))) activation=Some(RecoveryRefused) placement=Ok(IdentityRefillPending) placement_block=Some(ReconciliationRequired(ReasonSet(position_divergence)))
+MATCH probe b3_probe=lost_halt live_latch=true durable_latch=true durable_activate_after_qualification=Some(RecoveryRefused) lost_latch=false activation_before_qualification=Some(RecoveryRefused) activation_after_qualification=Some(Observed)
+MATCH probe b3_probe=ordinal_shift fitting_records=102 refused_ordinal=113 admission=Started(114) writer_last_ordinal=116 disk_last_ordinal=112 disk_tail=[] first_receipt=Err(Journal(Faulted)) runtime_reopen=Ok(())
+MATCH probe b3_probe=ordinary_quota accepted_market_records=90 refusal=offer:Risk(JournalFull) control_halt=Ok(()) manual_halt_latched=true emergency_admission=Ok(IdentityRefillPending) emergency_sent=1 reopen=Err("Risk(JournalFull)")
+MATCH probe b3_probe=wal_quota accepted_market_records=103 refusal=receipt:Journal(Faulted) control_halt=Err("Journal(Faulted)") emergency_admission=Err("Journal(Faulted)") reopen_retained_orders=Ok(1)
+MATCH probe b3_probe=writer_stall kind=Account stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=Halt stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=Handoff stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=IdentityRange stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=Input stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=Intent stage_during_stall=Idle reopened=1
+MATCH probe b3_probe=writer_stall kind=Response stage_during_stall=Idle reopened=1
+MATCH risk-oracle 795 exact risk vectors sha256=6ebdf5eaab64318afaba9e2ef15af15a17e9aa52d49ee709dbbbf2a3143a1754
+MATCH rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c
+MATCH scenario execution 611c2d202b591ace2edcd513468d0be239016496c53c118c1eb048a4413df5db
+MATCH scenario inventory 7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+MATCH scenario order 7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf
+MATCH scenario pricing 824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c
+MATCH scenario risk da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+MATCH source_tree_sha256 50722eb406a08e6f3735a47dcdf11d259506fa062b9fe4ec4d695e7281e6b52f
+MATCH wal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen ... ok
+MATCH wal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence ... ok
+MATCH wal test execution_journal::tests::partial_write_and_sync_failure_never_return_success ... ok
+MATCH wal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent ... ok
+MATCH wal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file ... ok
+MATCH wal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity ... ok
+MATCH wal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays ... ok
+MATCH workspace_tests passed=583 failed=0 ignored=4
+
+## Mutations
+MATCH execution b2 accept_incomplete_body windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 automatic_startup_activation windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 expose_range_before_ack windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 journal_ignores_sync_error windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 lose_durable_restatement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 lose_fill_on_replay windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 lose_sticky_halt_on_replay windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 lose_unknown_on_replay windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 mainnet_environment windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 mainnet_signing_source windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 nonce_reuse windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 obsolete_account_scope windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 omit_revalidation_after_marker windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 overfill_ordinary_transport_queue windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 permit_deadline_equality windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 receipt_ignores_body windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 replay_loses_account_values windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 reset_signer_floor windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 reuse_unused_client_range windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 settle_unknown_cancel windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 share_protected_transport_slot windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 signed_action_substitution windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 skip_frame_crc windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 skip_stale_async_permit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 trust_foreign_receipt windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b2 wrong_signer_same_digest windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH execution b3 write_after_refused_append windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-expired-cancellation windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-expired-permit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-obsolete-restatement-envelope windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-old-permit-after-replacement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-simulated-venue-evidence windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk accept-stale-book-at-boundary windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk allow-one-atom-position-over-limit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk allow-repeated-retirement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk allow-simulation-handoff-in-venue-mode windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk automatically-clear-loss windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk clear-journal-fault-during-replacement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk clear-queue-fault-during-replacement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk clear-unrelated-reasons windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk discard-pending-cancel-reservation windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk ignore-action-mismatch windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk ignore-outstanding-permit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk ignore-private-state windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk ignore-quote-halt windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk issue-without-exposure-reservation windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk issue-without-journal-intent windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk lose-loss-halt-on-replacement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk net-directional-exposure windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk omit-terminal-journal-record windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk ordinary-cancel-consumes-emergency-lane windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk release-uncertain-amendment windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk release-uncertain-order-on-replacement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk release-uncertain-placement windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk retain-consumed-grant windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk reuse-amendment-reservation-credit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk skip-handoff-generation windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk skip-order-notional-limit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk skip-quantity-limit windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk starve-emergency-journal windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk starve-emergency-request-identity windows-msvc=DETECTED linux-wsl=DETECTED
+MATCH risk understate-uncertain-amendment-notional windows-msvc=DETECTED linux-wsl=DETECTED
+
+## Environment (expected to differ)
+windows-msvc: Windows-11-10.0.26300-SP0
+windows-msvc: Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+windows-msvc: 3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]
+windows-msvc: rustc 1.91.1 (ed61e7d7e 2025-11-07)
+windows-msvc: binary: rustc
+windows-msvc: commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+windows-msvc: commit-date: 2025-11-07
+windows-msvc: host: x86_64-pc-windows-msvc
+windows-msvc: release: 1.91.1
+windows-msvc: LLVM version: 21.1.2
+windows-msvc: cargo 1.91.1 (ea2d97820 2025-10-10)
+windows-msvc: linker C:\Program Files\Git\usr\bin\link.exe
+windows-msvc: os.cpu_count=24
+windows-msvc: env CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_NET_OFFLINE=true CARGO_PROFILE_BENCH_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
+linux-wsl: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+linux-wsl: x86_64
+linux-wsl: 3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+linux-wsl: rustc 1.91.1 (ed61e7d7e 2025-11-07)
+linux-wsl: binary: rustc
+linux-wsl: commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+linux-wsl: commit-date: 2025-11-07
+linux-wsl: host: x86_64-unknown-linux-gnu
+linux-wsl: release: 1.91.1
+linux-wsl: LLVM version: 21.1.2
+linux-wsl: cargo 1.91.1 (ea2d97820 2025-10-10)
+linux-wsl: linker cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+linux-wsl: os.cpu_count=24
+linux-wsl: env CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_NET_OFFLINE=true CARGO_PROFILE_BENCH_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
+
+fingerprint rows 67 / 67, mutation rows 62 / 62
+mismatches 0

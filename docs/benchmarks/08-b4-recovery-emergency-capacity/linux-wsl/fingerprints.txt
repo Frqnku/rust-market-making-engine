@@ -1,0 +1,147 @@
+source_tree_sha256 70a8811256b9070ddc509718f3fff44e0ca9fc9279aa16f1b51dcb9c73aaa04d
+cargo_lock_sha256 a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae
+rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c
+workspace_tests passed=603 failed=0 ignored=6
+scenario order 7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf
+scenario pricing 824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c
+scenario inventory 7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+scenario risk da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+scenario execution 611c2d202b591ace2edcd513468d0be239016496c53c118c1eb048a4413df5db
+risk-oracle 795 exact risk vectors sha256=6ebdf5eaab64318afaba9e2ef15af15a17e9aa52d49ee709dbbbf2a3143a1754
+inventory-oracle 291 independent inventory vectors
+pricing-oracle vectors: as 1000, exp 3000, fixed 500, ln1p 3000, micro 500, norm 6000, relceil 500, vol 60 | worst: exp 0.990 ulp, ln1p 2.587 ulp, vol 7.50e-16 relative, as 4.88e-16 relative; near-boundary roundings 0 | EQUAL: 14560 vectors, 0 mismatches
+accounting-oracle EQUAL: 72 vectors, 0 mismatches
+determinism inventory_scenario_sha256=7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+determinism pricing determinism digest: 5ea7b7a7e1764358
+determinism risk_scenario_sha256=da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+wal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen
+wal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence
+wal test execution_journal::tests::ledger_arithmetic_refuses_overflow
+wal test execution_journal::tests::lifecycle_admission_is_all_or_nothing_and_reservations_are_owned
+wal test execution_journal::tests::lifecycle_reservation_holds_follow_ups_against_ordinary_exhaustion
+wal test execution_journal::tests::ordinary_quota_refusal_is_recoverable_and_keeps_protected_lanes
+wal test execution_journal::tests::partial_write_and_sync_failure_never_return_success
+wal test execution_journal::tests::protected_floor_and_slot_exclude_general_control
+wal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent
+wal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file
+wal test execution_journal::tests::refused_protected_append_keeps_mixed_lanes_contiguous
+wal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity
+wal test execution_journal::tests::seeded_admission_trace
+wal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays
+wal result passed=14 failed=0 ignored=0
+crash b4_cut=admission_reserved image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+crash b4_cut=halt_confirmed image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=halt_enqueued image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=halt_synced image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=halt_unqueued image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=halt_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+crash b4_cut=halt_written image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=intent_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+crash b4_cut=intent_written image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+crash b4_cut=marker_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=outcome_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=protected_admission image=process exposed=0 halt=Durable(113) uncertain=0
+crash b4_cut=recovery_written image=between_recovery_records uncertain=1
+crash b4_cut=recovery_written image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=reset_confirmed image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=restart_fenced image=process exposed=65 halt=Inactive uncertain=1
+crash b4_cut=unknown_after_exhaustion image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+crash identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+crash identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+crash identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+crash identity_cut=torn_range refused=1
+b2 async_cut=HandoffPending sent=0 retained=1 uncertain=1
+b2 async_cut=IntentPending sent=0 retained=0 uncertain=0
+b2 async_cut=SigningPending sent=0 retained=0 uncertain=0
+b2 async_cut=TransportCapacity sent=0 retained=1 uncertain=1
+b2 identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+b2 identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+b2 identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+b2 identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+b2 identity_cut=torn_range refused=1
+b2-model 4 asynchronous writer cuts, 10 repeated crash recoveries, one torn range and 17 model configurations match
+b4-journal b4_ledger_digest=f1f0d46781030eae
+b4-journal b4_ledger_reopen seed=1 records=69 used=[7764, 3885, 3031]
+b4-journal b4_ledger_reopen seed=10 records=61 used=[6449, 3974, 3035]
+b4-journal b4_ledger_reopen seed=11 records=71 used=[8125, 4081, 2990]
+b4-journal b4_ledger_reopen seed=12 records=54 used=[4892, 4056, 2637]
+b4-journal b4_ledger_reopen seed=13 records=59 used=[5010, 4092, 3057]
+b4-journal b4_ledger_reopen seed=14 records=67 used=[7596, 4081, 3018]
+b4-journal b4_ledger_reopen seed=15 records=61 used=[4796, 4086, 3045]
+b4-journal b4_ledger_reopen seed=16 records=65 used=[7947, 4029, 2871]
+b4-journal b4_ledger_reopen seed=2 records=65 used=[5805, 4085, 2887]
+b4-journal b4_ledger_reopen seed=3 records=65 used=[5395, 4068, 3055]
+b4-journal b4_ledger_reopen seed=4 records=72 used=[8131, 4075, 2998]
+b4-journal b4_ledger_reopen seed=5 records=53 used=[4277, 4090, 3068]
+b4-journal b4_ledger_reopen seed=6 records=60 used=[6619, 4089, 3016]
+b4-journal b4_ledger_reopen seed=7 records=61 used=[6228, 4004, 2900]
+b4-journal b4_ledger_reopen seed=8 records=53 used=[6073, 4083, 3002]
+b4-journal b4_ledger_reopen seed=9 records=52 used=[4690, 3939, 2980]
+b4-journal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen ... ok
+b4-journal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence ... ok
+b4-journal test execution_journal::tests::ledger_arithmetic_refuses_overflow ... ok
+b4-journal test execution_journal::tests::lifecycle_admission_is_all_or_nothing_and_reservations_are_owned ... ok
+b4-journal test execution_journal::tests::lifecycle_reservation_holds_follow_ups_against_ordinary_exhaustion ... ok
+b4-journal test execution_journal::tests::ordinary_quota_refusal_is_recoverable_and_keeps_protected_lanes ... ok
+b4-journal test execution_journal::tests::partial_write_and_sync_failure_never_return_success ... ok
+b4-journal test execution_journal::tests::protected_floor_and_slot_exclude_general_control ... ok
+b4-journal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent ... ok
+b4-journal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file ... ok
+b4-journal test execution_journal::tests::refused_protected_append_keeps_mixed_lanes_contiguous ... ok
+b4-journal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity ... ok
+b4-journal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays ... ok
+b4-recovery b4_cut=admission_reserved image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_confirmed image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=halt_enqueued image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_synced image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=halt_unqueued image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_written image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=intent_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+b4-recovery b4_cut=intent_written image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+b4-recovery b4_cut=marker_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=outcome_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=protected_admission image=process exposed=0 halt=Durable(113) uncertain=0
+b4-recovery b4_cut=recovery_written image=between_recovery_records uncertain=1
+b4-recovery b4_cut=recovery_written image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=reset_confirmed image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=restart_fenced image=process exposed=65 halt=Inactive uncertain=1
+b4-recovery b4_cut=unknown_after_exhaustion image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_d2 case=placement_and_emergency timers=90 outstanding=2 appended=3
+b4-recovery test execution_runtime::runtime_tests::recovery::backpressured_halt_is_applied_and_later_persisted ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::durable_halt_survives_restart_until_explicit_reset ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::failed_halt_persistence_keeps_the_process_held ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::manual_halt_is_durable_only_after_its_receipt ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::prepared_intent_retires_after_ordinary_exhaustion ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::reserved_outcome_survives_ordinary_exhaustion_and_restart ... ok
+b4-model b4_model trace_steps=3200 quota_refusals=918 lifecycles=197 consumed=290 released=301 recovery_cases=6 crash_images=17 seeded_scenarios=4000 refusals=129132 held_sessions=4000 halt_paths=6561 boundary_cases=12 result=match
+probe b3_probe=durable_prefix case=cancel_after_fill admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=cancel_after_market admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_account admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_market admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=fact_exhaustion timers_accepted=91 refusal=Risk(JournalFull) timeout_attempts=[Ok(()), Err("State(\"response mismatches handoff\")"), Err("State(\"response mismatches handoff\")")] writer_ordinals_used=1 still_inflight=false uncertain_orders=1 reconstruct=Ok(()) halt=Ok(Some(Observed)) reopen_attempts=[Ok(()), Ok(())] frames_appended_by_reopen=[(RecoveryComplete, Control), (RecoveryComplete, Control)]
+probe b3_probe=lost_fill live_position=230 durable_position=230 lost_position=0 venue_reconcile=Some(Trading(Err(Reconcile(PositionMismatch { local: SignedQuantity(0), reported: SignedQuantity(230) })))) activation=Some(RecoveryRefused) placement=Ok(IdentityRefillPending) placement_block=Some(ReconciliationRequired(ReasonSet(position_divergence)))
+probe b3_probe=lost_halt requested=PersistencePending(7) status_before_sync=PersistencePending(7) live_latch=true activation_while_pending=Err("State(\"manual halt holds activation\")") confirmed=Durable(7) durable_status=Durable(7) durable_latch=true durable_activate_after_qualification=Err("State(\"manual halt holds activation\")") lost_status=Inactive lost_latch=false activation_before_qualification=Some(RecoveryRefused) activation_after_qualification=Some(Observed)
+probe b3_probe=ordinal_shift fitting_records=102 overflow_admission=Journal(Quota(Ordinary)) next_ordinal=113 admission=Err("Journal(Quota(Ordinary))") writer_last_ordinal=113 disk_last_ordinal=113 disk_tail=[(113, Halt)] first_receipt=Ok(true) runtime_reopen=Ok(())
+probe b3_probe=ordinary_quota accepted_market_records=91 refusal=offer:Risk(JournalFull) control_halt=Ok(()) manual_halt_latched=true emergency_admission=Ok(IdentityRefillPending) emergency_sent=1 reopen=Ok(())
+probe b3_probe=wal_quota accepted_market_records=102 refusal=offer:Journal(Quota(Ordinary)) control_halt=Ok(()) emergency_admission=Ok(IdentityRefillPending) reopen_retained_orders=Ok(1)
+probe b3_probe=writer_stall kind=Account stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Halt stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Handoff stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=IdentityRange stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Input stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Intent stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Response stage_during_stall=Idle reopened=1

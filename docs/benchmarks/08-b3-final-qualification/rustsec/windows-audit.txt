@@ -1,0 +1,13 @@
+      Loaded 1617 security advisories (from C:/Users/ugoti/AppData/Local/Temp/claude/s/922003704116/scratchpad/b3/rustsec/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (204 crate dependencies)
+Crate:     paste
+Version:   1.0.15
+Warning:   unmaintained
+Title:     paste - no longer maintained
+Date:      2024-10-07
+ID:        RUSTSEC-2024-0436
+URL:       https://rustsec.org/advisories/RUSTSEC-2024-0436
+Solution:  No fixed upgrade is available!
+
+warning: 1 allowed warning found
+exit 0

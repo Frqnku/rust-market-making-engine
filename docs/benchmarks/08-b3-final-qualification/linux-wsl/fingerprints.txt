@@ -1,0 +1,67 @@
+source_tree_sha256 50722eb406a08e6f3735a47dcdf11d259506fa062b9fe4ec4d695e7281e6b52f
+cargo_lock_sha256 a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae
+rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c
+workspace_tests passed=583 failed=0 ignored=4
+scenario order 7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf
+scenario pricing 824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c
+scenario inventory 7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+scenario risk da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+scenario execution 611c2d202b591ace2edcd513468d0be239016496c53c118c1eb048a4413df5db
+risk-oracle 795 exact risk vectors sha256=6ebdf5eaab64318afaba9e2ef15af15a17e9aa52d49ee709dbbbf2a3143a1754
+inventory-oracle 291 independent inventory vectors
+pricing-oracle vectors: as 1000, exp 3000, fixed 500, ln1p 3000, micro 500, norm 6000, relceil 500, vol 60 | worst: exp 0.990 ulp, ln1p 2.587 ulp, vol 7.50e-16 relative, as 4.88e-16 relative; near-boundary roundings 0 | EQUAL: 14560 vectors, 0 mismatches
+accounting-oracle EQUAL: 72 vectors, 0 mismatches
+determinism inventory_scenario_sha256=7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+determinism pricing determinism digest: 5ea7b7a7e1764358
+determinism risk_scenario_sha256=da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+wal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen ... ok
+wal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence ... ok
+wal test execution_journal::tests::partial_write_and_sync_failure_never_return_success ... ok
+wal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent ... ok
+wal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file ... ok
+wal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity ... ok
+wal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays ... ok
+crash identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+crash identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+crash identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+crash identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+crash identity_cut=torn_range refused=1
+b2 async_cut=HandoffPending sent=0 retained=1 uncertain=1
+b2 async_cut=IntentPending sent=0 retained=0 uncertain=0
+b2 async_cut=SigningPending sent=0 retained=0 uncertain=0
+b2 async_cut=TransportCapacity sent=0 retained=1 uncertain=1
+b2 identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+b2 identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+b2 identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+b2 identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+b2 identity_cut=torn_range refused=1
+b2-model 4 asynchronous writer cuts, 10 repeated crash recoveries, one torn range and 17 model configurations match
+probe b3_probe=durable_prefix case=cancel_after_fill admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=cancel_after_market admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_account admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_market admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=fact_exhaustion timers_accepted=91 refusal=Risk(JournalFull) timeout_attempts=[Err("Risk(JournalFull)"), Err("Risk(JournalFull)"), Err("Risk(JournalFull)")] writer_ordinals_used=3 still_inflight=true uncertain_orders=0 reconstruct=Err("State(\"settle pending handoff before writer reconstruction\")") halt=Ok(Some(Observed)) reopen_attempts=[Err("Risk(JournalFull)"), Err("Risk(JournalFull)")] frames_appended_by_reopen=[(Response, Ordinary), (Response, Ordinary)]
+probe b3_probe=lost_fill live_position=230 durable_position=230 lost_position=0 venue_reconcile=Some(Trading(Err(Reconcile(PositionMismatch { local: SignedQuantity(0), reported: SignedQuantity(230) })))) activation=Some(RecoveryRefused) placement=Ok(IdentityRefillPending) placement_block=Some(ReconciliationRequired(ReasonSet(position_divergence)))
+probe b3_probe=lost_halt live_latch=true durable_latch=true durable_activate_after_qualification=Some(RecoveryRefused) lost_latch=false activation_before_qualification=Some(RecoveryRefused) activation_after_qualification=Some(Observed)
+probe b3_probe=ordinal_shift fitting_records=102 refused_ordinal=113 admission=Started(114) writer_last_ordinal=116 disk_last_ordinal=112 disk_tail=[] first_receipt=Err(Journal(Faulted)) runtime_reopen=Ok(())
+probe b3_probe=ordinary_quota accepted_market_records=90 refusal=offer:Risk(JournalFull) control_halt=Ok(()) manual_halt_latched=true emergency_admission=Ok(IdentityRefillPending) emergency_sent=1 reopen=Err("Risk(JournalFull)")
+probe b3_probe=wal_quota accepted_market_records=103 refusal=receipt:Journal(Faulted) control_halt=Err("Journal(Faulted)") emergency_admission=Err("Journal(Faulted)") reopen_retained_orders=Ok(1)
+probe b3_probe=writer_stall kind=Account stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Halt stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Handoff stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=IdentityRange stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Input stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Intent stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Response stage_during_stall=Idle reopened=1

@@ -1,0 +1,6 @@
+Lot 08 durable offline execution scenario
+startup reconciled and explicitly activated
+partial fill applied once; fake amendment; unknown cancel settled by terminal fact
+explicit rejection and lost placement response; newer session reconciled
+sequential replacement; emergency cancellation; sticky halt recovered
+nonce and client identity retained; Mainnet refused

@@ -1,0 +1,12 @@
+paste v1.0.15 (proc-macro)
+├── alloy-primitives v1.7.3
+│   ├── alloy-sol-types v1.7.3
+│   │   └── mm-hyperliquid v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\hyperliquid)
+│   │       └── mm-app v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\app)
+│   └── mm-hyperliquid v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\hyperliquid) (*)
+└── syn-solidity v1.7.3
+    ├── alloy-sol-macro-expander v1.7.3
+    │   └── alloy-sol-macro v1.7.3 (proc-macro)
+    │       └── alloy-sol-types v1.7.3 (*)
+    └── alloy-sol-macro-input v1.7.3
+        ├── alloy-sol-macro v1.7.3 (proc-macro) (*)
