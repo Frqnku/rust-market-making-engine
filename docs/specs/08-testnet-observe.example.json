@@ -1,0 +1,9 @@
+{
+  "account": "REPLACE_WITH_PUBLIC_TESTNET_TRADING_ACCOUNT_ADDRESS",
+  "signing_wallet": null,
+  "session_start_ms": 0,
+  "trading_session": 1,
+  "request_timeout_ms": 5000,
+  "duration_ms": 60000,
+  "approved_plan": null
+}
