@@ -1,0 +1,22 @@
+advisory-db https://github.com/rustsec/advisory-db.git (fresh shallow clone 2026-12-06T12:27:53Z)
+revision 7720381ba9643c278c87f0a39c94c5e129d1522d (same head as the Lot 08-B4 clone)
+commit_date 2026-12-05T00:15:37+01:00
+crate_advisories 1597 (crates/ directory; cargo-audit also loads the 20 rust/ advisories, 1617 in total)
+Cargo.lock sha256 a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae (unchanged since Lot 08-B2, no dependency added in Lot 08-C)
+
+Method
+- scan.py (this directory) reads the advisory front matter and applies the patched and
+  unaffected requirements to every crates.io package of Cargo.lock. All 1,877 requirements in
+  the database parse; an unparsable requirement fails the scan.
+- control.txt: a control lockfile with known vulnerable versions is flagged (exit 1).
+- windows-scan.txt: 0 vulnerabilities, 1 informational warning (RUSTSEC-2024-0436, paste 1.0.15, unmaintained, already accepted
+  in earlier lots).
+- Cross-check: on the same lockfile and database revision, cargo-audit 0.23.0 reported the
+  same single warning in Lot 08-B4 (docs/benchmarks/08-b4-recovery-emergency-capacity/rustsec).
+
+Skipped
+- linux-scan.txt: the WSL Python (3.10) has no TOML parser; the inputs are the same bytes.
+- cargo-audit 0.23.0 was downloaded and its archives match the published GitHub digests
+  (windows-msvc aafeb612..., linux-musl 4f01c74e...), but running the downloaded binary was
+  not permitted in this session. The scan above replaces it; cargo-audit can be rerun by the
+  owner with: cargo-audit audit --no-fetch --stale --db <advisory-db> --file Cargo.lock

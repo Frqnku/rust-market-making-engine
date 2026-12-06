@@ -1,0 +1,32 @@
+Lot 07 offline risk scenario
+startup Initializing
+qualified Operational
+recommendations ("place", "place")
+reserved before handoff 1000
+second pending intent PermitPending
+expiry at deadline Some(Expired)
+retired permit WrongPermit
+oversized OrderQuantity
+order notional OrderNotional
+consumed bid 2
+position limit Position
+shared notional OutstandingNotional
+consumed ask 3
+rate budget RateLimited
+pending cancel retains sell 1000
+uncertain amendment RecoveryRequired
+stale book MarketAge
+revoked after approval Generation
+private disconnect PrivateHealth
+incomplete recovery RecoveryRequired
+loss halt Halted
+operator halt true
+emergency cancel with book unavailable 2
+qualified simulated recovery Operational
+bounded intent journal JournalFull
+continuity faults require replacement true
+ordinary reconciliation after replacement Halted
+qualified replacement (1, Operational)
+remaining intent attempts 0
+replay "matched"
+venue execution VenueUnavailable

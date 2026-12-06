@@ -1,0 +1,18 @@
+Dry run on source_tree_sha256 1954e49cf2ecfdcc36f05cddaaf8d67f201d6e01357906c041be9f4b0e7de2cd (before one report-string change in testnet_observation.rs)
+inherited-gate 0
+gateway-probes 0
+b2-runtime 0
+b2-model 0
+b2-runtime-allocations 0
+d1-regressions 0
+b4-journal 0
+b4-recovery 0
+b4-model 0
+b3-audit-probes 0
+c08-hyperliquid 0
+c08-allocations 0
+c08-coordinator 0
+c08-model 0
+c08-runtime 0
+c08-held 0
+inherited checks 29, gateway probes 4, 08-C steps 16, failures []

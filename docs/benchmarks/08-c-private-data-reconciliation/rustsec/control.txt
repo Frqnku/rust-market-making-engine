@@ -1,0 +1,21 @@
+Control lockfile (known vulnerable versions; expected exit 1):
+version = 4
+[[package]]
+name = "smallvec"
+version = "1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+[[package]]
+name = "time"
+version = "0.2.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+[[package]]
+name = "tokio"
+version = "1.38.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+$ py -3 -I -B scan.py <advisory-db> control.lock
+advisories 1597 registry_packages 3
+vulnerability RUSTSEC-2021-0003 smallvec 1.6.0
+vulnerability RUSTSEC-2020-0071 time 0.2.22
+warning RUSTSEC-2026-0386 tokio 1.38.2 informational=unsound
+vulnerabilities 2 warnings 1
+exit=1

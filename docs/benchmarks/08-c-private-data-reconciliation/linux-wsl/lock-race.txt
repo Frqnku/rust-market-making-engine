@@ -1,0 +1,27 @@
+Linux (WSL2) intermittent Lock(WouldBlock) in mm-app execution tests
+
+Found by: the Lot 08-B4 execution mutation baseline (cargo test -p mm-app --lib execution)
+failed on Linux during the 08-C campaign. Every failure is Lock(WouldBlock) when a test
+reopens a journal it has just closed.
+
+Cause: crash tests spawn worker processes while other tests run. A vfork-style spawn
+(glibc posix_spawn) resumes the parent when the child's exec replaces its memory, before
+the kernel closes the child's close-on-exec descriptors. In that window the child still
+shares the open file description of a journal another test has just closed, so the flock
+is still held. Windows handles are not inherited, so Windows is not affected. The
+execution_identity tests of an earlier lot already handle the same race with a bounded retry.
+
+Measurements (cargo test --offline --locked -p mm-app --lib execution, repeated):
+  Lot 08-B4 source (lot-08-b4-audit.zip)                      40 runs, 5 failed
+  08-C source before the fix                                  40 runs, 7 failed
+  08-C source, skipping the 08-C spawning test                40 runs, 6 failed
+  08-C source, --skip forced_process_termination (no spawns)  30 runs, 0 failed
+  08-C source, --test-threads=1                               15 runs, 0 failed
+  08-C source, spawns serialized against lock attempts        80 runs, 10 failed (discarded:
+    the exec window outlasts spawn(), so a gate around spawn cannot close it)
+  Final source (test-only bounded retry in journal lock())    80 runs, 0 failed
+
+Fix: in test builds only (#[cfg(test)]), execution_journal::lock retries WouldBlock for up
+to 2 s with 1 ms sleeps, the bound used by execution_identity. A lock held by a live
+process still fails after the bound (execution_scenario checkpoint test). Release builds
+are unchanged: production still refuses a held journal immediately.

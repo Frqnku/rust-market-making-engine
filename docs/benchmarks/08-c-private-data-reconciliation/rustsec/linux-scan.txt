@@ -1,0 +1,2 @@
+Skipped. WSL Ubuntu has Python 3.10.12, which lacks tomllib (Python 3.11+), and no TOML parser is installed; nothing was installed for this lot.
+The scan is platform-independent: it reads the same Cargo.lock bytes (SHA-256 a0bd0ca8...) and the same advisory-db revision as windows-scan.txt.
