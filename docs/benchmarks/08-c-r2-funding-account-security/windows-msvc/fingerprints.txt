@@ -1,0 +1,419 @@
+source_tree_sha256 47af2e2b51e23ef5b75062f28086a4404beeef1744ea668fa12df8e59a040e0e
+cargo_lock_sha256 0c54a13c6e77752bd2823b991d0c96e76d2f3b0755055ad2b79c331951edf8b3
+rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c
+workspace_tests passed=676 failed=0 ignored=9
+scenario order 7f7a15a82a263d7e9f4c0596aeaba7f67e00efeb917bd01db9cee0271e11d6bf
+scenario pricing 824be29cde5988cccb09f9e26516999e2a862c77491541941bea800b5b294a1c
+scenario inventory 7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+scenario risk da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+scenario execution 611c2d202b591ace2edcd513468d0be239016496c53c118c1eb048a4413df5db
+risk-oracle 795 exact risk vectors sha256=6ebdf5eaab64318afaba9e2ef15af15a17e9aa52d49ee709dbbbf2a3143a1754
+inventory-oracle 291 independent inventory vectors
+pricing-oracle vectors: as 1000, exp 3000, fixed 500, ln1p 3000, micro 500, norm 6000, relceil 500, vol 60 | worst: exp 0.990 ulp, ln1p 2.587 ulp, vol 7.50e-16 relative, as 4.88e-16 relative; near-boundary roundings 0 | EQUAL: 14560 vectors, 0 mismatches
+accounting-oracle EQUAL: 72 vectors, 0 mismatches
+determinism inventory_scenario_sha256=7c8694b8b2d3aeb370e306bab5166373855c4ab022515ad6e69870d384f6edf5
+determinism pricing determinism digest: 5ea7b7a7e1764358
+determinism risk_scenario_sha256=da76dea5df8f62baa83d5531ddebcc511a918443d410b37038510619282f382d
+wal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen
+wal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence
+wal test execution_journal::tests::ledger_arithmetic_refuses_overflow
+wal test execution_journal::tests::lifecycle_admission_is_all_or_nothing_and_reservations_are_owned
+wal test execution_journal::tests::lifecycle_reservation_holds_follow_ups_against_ordinary_exhaustion
+wal test execution_journal::tests::ordinary_quota_refusal_is_recoverable_and_keeps_protected_lanes
+wal test execution_journal::tests::partial_write_and_sync_failure_never_return_success
+wal test execution_journal::tests::protected_floor_and_slot_exclude_general_control
+wal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent
+wal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file
+wal test execution_journal::tests::refused_protected_append_keeps_mixed_lanes_contiguous
+wal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity
+wal test execution_journal::tests::seeded_admission_trace
+wal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays
+wal result passed=14 failed=0 ignored=0
+crash b4_cut=admission_reserved image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+crash b4_cut=halt_confirmed image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=halt_enqueued image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=halt_synced image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=halt_unqueued image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=halt_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+crash b4_cut=halt_written image=process exposed=0 halt=Durable(7) uncertain=0
+crash b4_cut=intent_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+crash b4_cut=intent_written image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+crash b4_cut=marker_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=outcome_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=protected_admission image=process exposed=0 halt=Durable(113) uncertain=0
+crash b4_cut=recovery_written image=between_recovery_records uncertain=1
+crash b4_cut=recovery_written image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash b4_cut=reset_confirmed image=process exposed=0 halt=Inactive uncertain=0
+crash b4_cut=restart_fenced image=process exposed=65 halt=Inactive uncertain=1
+crash b4_cut=unknown_after_exhaustion image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+crash c08_cut=reconcile_admitted image=process committed=0
+crash c08_cut=reconcile_durable image=process committed=1
+crash c08_cut=reconcile_synced image=process committed=1
+crash c08_cut=reconcile_written image=power_loss_synchronized_prefix committed=0
+crash c08_cut=reconcile_written image=process committed=1
+crash identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+crash identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+crash identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+crash identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+crash identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+crash identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+crash identity_cut=torn_range refused=1
+b2 async_cut=HandoffPending sent=0 retained=1 uncertain=1
+b2 async_cut=IntentPending sent=0 retained=0 uncertain=0
+b2 async_cut=SigningPending sent=0 retained=0 uncertain=0
+b2 async_cut=TransportCapacity sent=0 retained=1 uncertain=1
+b2 identity_cut=allocated_before_intent restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=allocated_before_intent restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=before_range restart=0 exposed=0 next=1 uncertain=0
+b2 identity_cut=before_range restart=1 exposed=0 next=1 uncertain=0
+b2 identity_cut=handoff_durable restart=0 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=handoff_durable restart=1 exposed=147573952589676412929 next=65 uncertain=1
+b2 identity_cut=intent_durable restart=0 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=intent_durable restart=1 exposed=147573952589676412929 next=65 uncertain=0
+b2 identity_cut=range_durable restart=0 exposed=0 next=65 uncertain=0
+b2 identity_cut=range_durable restart=1 exposed=0 next=65 uncertain=0
+b2 identity_cut=torn_range refused=1
+b2-model 4 asynchronous writer cuts, 10 repeated crash recoveries, one torn range and 17 model configurations match
+b4-journal b4_ledger_digest=f1f0d46781030eae
+b4-journal b4_ledger_reopen seed=1 records=69 used=[7764, 3885, 3031]
+b4-journal b4_ledger_reopen seed=10 records=61 used=[6449, 3974, 3035]
+b4-journal b4_ledger_reopen seed=11 records=71 used=[8125, 4081, 2990]
+b4-journal b4_ledger_reopen seed=12 records=54 used=[4892, 4056, 2637]
+b4-journal b4_ledger_reopen seed=13 records=59 used=[5010, 4092, 3057]
+b4-journal b4_ledger_reopen seed=14 records=67 used=[7596, 4081, 3018]
+b4-journal b4_ledger_reopen seed=15 records=61 used=[4796, 4086, 3045]
+b4-journal b4_ledger_reopen seed=16 records=65 used=[7947, 4029, 2871]
+b4-journal b4_ledger_reopen seed=2 records=65 used=[5805, 4085, 2887]
+b4-journal b4_ledger_reopen seed=3 records=65 used=[5395, 4068, 3055]
+b4-journal b4_ledger_reopen seed=4 records=72 used=[8131, 4075, 2998]
+b4-journal b4_ledger_reopen seed=5 records=53 used=[4277, 4090, 3068]
+b4-journal b4_ledger_reopen seed=6 records=60 used=[6619, 4089, 3016]
+b4-journal b4_ledger_reopen seed=7 records=61 used=[6228, 4004, 2900]
+b4-journal b4_ledger_reopen seed=8 records=53 used=[6073, 4083, 3002]
+b4-journal b4_ledger_reopen seed=9 records=52 used=[4690, 3939, 2980]
+b4-journal test execution_journal::tests::all_nonempty_frame_prefixes_refuse_reopen ... ok
+b4-journal test execution_journal::tests::independent_golden_frame_round_trips_bytes_and_sequence ... ok
+b4-journal test execution_journal::tests::ledger_arithmetic_refuses_overflow ... ok
+b4-journal test execution_journal::tests::lifecycle_admission_is_all_or_nothing_and_reservations_are_owned ... ok
+b4-journal test execution_journal::tests::lifecycle_reservation_holds_follow_ups_against_ordinary_exhaustion ... ok
+b4-journal test execution_journal::tests::ordinary_quota_refusal_is_recoverable_and_keeps_protected_lanes ... ok
+b4-journal test execution_journal::tests::partial_write_and_sync_failure_never_return_success ... ok
+b4-journal test execution_journal::tests::protected_floor_and_slot_exclude_general_control ... ok
+b4-journal test execution_journal::tests::record_size_cap_and_emergency_quota_are_independent ... ok
+b4-journal test execution_journal::tests::refused_append_keeps_later_offers_out_of_the_file ... ok
+b4-journal test execution_journal::tests::refused_protected_append_keeps_mixed_lanes_contiguous ... ok
+b4-journal test execution_journal::tests::refuses_bad_version_sequence_length_crc_and_identity ... ok
+b4-journal test execution_journal::tests::worker_receipt_binds_exact_bytes_and_dropped_ack_still_replays ... ok
+b4-recovery b4_cut=admission_reserved image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_confirmed image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=halt_enqueued image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_synced image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=halt_unqueued image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+b4-recovery b4_cut=halt_written image=process exposed=0 halt=Durable(7) uncertain=0
+b4-recovery b4_cut=intent_written image=power_loss_synchronized_prefix halt=Inactive uncertain=0
+b4-recovery b4_cut=intent_written image=process exposed=147573952589676412929 halt=Inactive uncertain=0
+b4-recovery b4_cut=marker_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=outcome_durable image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=protected_admission image=process exposed=0 halt=Durable(113) uncertain=0
+b4-recovery b4_cut=recovery_written image=between_recovery_records uncertain=1
+b4-recovery b4_cut=recovery_written image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_cut=reset_confirmed image=process exposed=0 halt=Inactive uncertain=0
+b4-recovery b4_cut=restart_fenced image=process exposed=65 halt=Inactive uncertain=1
+b4-recovery b4_cut=unknown_after_exhaustion image=process exposed=147573952589676412929 halt=Inactive uncertain=1
+b4-recovery b4_d2 case=placement_and_emergency timers=90 outstanding=2 appended=3
+b4-recovery test execution_runtime::runtime_tests::recovery::backpressured_halt_is_applied_and_later_persisted ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::durable_halt_survives_restart_until_explicit_reset ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::failed_halt_persistence_keeps_the_process_held ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::manual_halt_is_durable_only_after_its_receipt ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::prepared_intent_retires_after_ordinary_exhaustion ... ok
+b4-recovery test execution_runtime::runtime_tests::recovery::reserved_outcome_survives_ordinary_exhaustion_and_restart ... ok
+b4-model b4_model trace_steps=3200 quota_refusals=918 lifecycles=197 consumed=290 released=301 recovery_cases=6 crash_images=17 seeded_scenarios=4000 refusals=129132 held_sessions=4000 halt_paths=6561 boundary_cases=12 result=match
+probe b3_probe=durable_prefix case=cancel_after_fill admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=cancel_after_market admission=Started(13) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=12 enabling_marker_ordinal=14 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_account admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=durable_prefix case=place_after_market admission=Started(9) advances_while_unsynchronized=20 sent_while_unsynchronized=0 stage_while_unsynchronized=IntentPending unsynchronized_ordinal=8 enabling_marker_ordinal=10 sent_after_release=1
+probe b3_probe=fact_exhaustion timers_accepted=91 refusal=Risk(JournalFull) timeout_attempts=[Ok(()), Err("State(\"response mismatches handoff\")"), Err("State(\"response mismatches handoff\")")] writer_ordinals_used=1 still_inflight=false uncertain_orders=1 reconstruct=Ok(()) halt=Ok(Some(Observed)) reopen_attempts=[Ok(()), Ok(())] frames_appended_by_reopen=[(RecoveryComplete, Control), (RecoveryComplete, Control)]
+probe b3_probe=lost_fill live_position=230 durable_position=230 lost_position=0 venue_reconcile=Some(Trading(Err(Reconcile(PositionMismatch { local: SignedQuantity(0), reported: SignedQuantity(230) })))) activation=Some(RecoveryRefused) placement=Ok(IdentityRefillPending) placement_block=Some(ReconciliationRequired(ReasonSet(position_divergence)))
+probe b3_probe=lost_halt requested=PersistencePending(7) status_before_sync=PersistencePending(7) live_latch=true activation_while_pending=Err("State(\"manual halt holds activation\")") confirmed=Durable(7) durable_status=Durable(7) durable_latch=true durable_activate_after_qualification=Err("State(\"manual halt holds activation\")") lost_status=Inactive lost_latch=false activation_before_qualification=Some(RecoveryRefused) activation_after_qualification=Some(Observed)
+probe b3_probe=ordinal_shift fitting_records=102 overflow_admission=Journal(Quota(Ordinary)) next_ordinal=113 admission=Err("Journal(Quota(Ordinary))") writer_last_ordinal=113 disk_last_ordinal=113 disk_tail=[(113, Halt)] first_receipt=Ok(true) runtime_reopen=Ok(())
+probe b3_probe=ordinary_quota accepted_market_records=91 refusal=offer:Risk(JournalFull) control_halt=Ok(()) manual_halt_latched=true emergency_admission=Ok(IdentityRefillPending) emergency_sent=1 reopen=Ok(())
+probe b3_probe=wal_quota accepted_market_records=102 refusal=offer:Journal(Quota(Ordinary)) control_halt=Ok(()) emergency_admission=Ok(IdentityRefillPending) reopen_retained_orders=Ok(1)
+probe b3_probe=writer_stall kind=Account stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Halt stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Handoff stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=IdentityRange stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Input stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Intent stage_during_stall=Idle reopened=1
+probe b3_probe=writer_stall kind=Response stage_during_stall=Idle reopened=1
+c08-hyperliquid test account::tests::cash_precision_and_signed_bounds_are_exact
+c08-hyperliquid test account::tests::unsupported_status_and_invalid_client_identity_fail_closed
+c08-hyperliquid test account_stream::tests::frames_holding_the_private_raw_value_key_are_refused
+c08-hyperliquid test account_stream::tests::missing_pong_is_a_heartbeat_fault_distinct_from_the_deadline
+c08-hyperliquid test account_stream::tests::session_requires_scoped_acks_and_explicit_initial_snapshots
+c08-hyperliquid test account_stream::tests::wrong_account_or_missing_initial_snapshot_invalidates_continuity
+c08-hyperliquid test backoff::tests::doubles_between_floor_and_cap_under_deterministic_jitter
+c08-hyperliquid test backoff::tests::large_attempt_counts_stay_capped
+c08-hyperliquid test backoff::tests::random_jitter_is_bounded_seeded_and_spread
+c08-hyperliquid test backoff::tests::reset_returns_to_the_floor
+c08-hyperliquid test book::tests::accepts_empty_sides
+c08-hyperliquid test book::tests::domain_rule_violations_keep_their_adapter_errors
+c08-hyperliquid test book::tests::enforces_depth_while_decoding_without_growing_the_buffer
+c08-hyperliquid test book::tests::escaped_text_is_decoded
+c08-hyperliquid test book::tests::ignores_extra_fields_and_reads_the_fast_marker
+c08-hyperliquid test book::tests::normalizes_a_full_book_exactly
+c08-hyperliquid test book::tests::rejects_crossed_locked_unordered_and_duplicate_books
+c08-hyperliquid test book::tests::rejects_invalid_values
+c08-hyperliquid test book::tests::rejects_malformed_structures
+c08-hyperliquid test book::tests::requires_a_positive_u32_order_count
+c08-hyperliquid test book::tests::requires_exactly_two_sides
+c08-hyperliquid test book::tests::structural_identity_covers_levels_and_order_counts
+c08-hyperliquid test book::tests::the_buffer_never_exceeds_the_shared_book_depth
+c08-hyperliquid test clock::tests::detects_steps_in_both_directions_and_rebases
+c08-hyperliquid test clock::tests::host_clock_is_after_the_epoch
+c08-hyperliquid test clock::tests::tolerates_consistent_progress_and_bounded_divergence
+c08-hyperliquid test config::tests::defaults_follow_the_selected_profile
+c08-hyperliquid test config::tests::every_depth_up_to_the_shared_book_depth_is_accepted
+c08-hyperliquid test config::tests::invalid_values_are_rejected
+c08-hyperliquid test config::tests::profile_names_round_trip
+c08-hyperliquid test constraints::tests::btc_quotes_round_to_whole_dollars_above_ten_thousand
+c08-hyperliquid test constraints::tests::documented_examples_hold
+c08-hyperliquid test decimal::tests::converts_exactly
+c08-hyperliquid test decimal::tests::rejects_every_other_syntax
+c08-hyperliquid test decimal::tests::rejects_overflow_at_both_accumulation_stages
+c08-hyperliquid test decimal::tests::rejects_significant_digits_beyond_the_scale
+c08-hyperliquid test detail::tests::foreign_rows_keep_sizes_and_statuses_without_engine_strictness
+c08-hyperliquid test detail::tests::status_by_oid_checks_the_identity
+c08-hyperliquid test evidence::tests::history_requires_distinct_times_and_attribution
+c08-hyperliquid test evidence::tests::ledger_deduplicates_by_identity_and_refuses_conflicts_and_overflow
+c08-hyperliquid test evidence::tests::window_fails_closed_on_gaps_ties_budget_retention_and_scope
+c08-hyperliquid test evidence::tests::window_rereads_the_inclusive_boundary_and_completes_on_a_short_page
+c08-hyperliquid test exchange::tests::official_sdk_signing_vectors
+c08-hyperliquid test exchange::tests::refuses_environment_and_invalid_order_terms
+c08-hyperliquid test exchange::tests::response_indicates_unknown_or_correlated_evidence
+c08-hyperliquid test gate::tests::every_change_notifies_and_the_latest_state_is_readable
+c08-hyperliquid test info::tests::budget_refuses_before_sending_and_resets_per_window
+c08-hyperliquid test info::tests::requests_match_documented_bodies_and_weights
+c08-hyperliquid test metadata::tests::caps_the_body_before_decoding
+c08-hyperliquid test metadata::tests::endpoints_are_testnet_or_loopback_only
+c08-hyperliquid test metadata::tests::fingerprint_matches_published_fnv1a_vectors
+c08-hyperliquid test metadata::tests::rejects_invalid_documents
+c08-hyperliquid test metadata::tests::rejects_unusable_symbols
+c08-hyperliquid test metadata::tests::resolves_the_exact_symbol_and_ignores_unknown_fields
+c08-hyperliquid test nonce::tests::bounds_must_hold_at_both_ends_of_the_block_interval
+c08-hyperliquid test nonce::tests::regression_and_exhaustion_preserve_the_durable_floor
+c08-hyperliquid test private::tests::every_documented_status_is_classified_and_others_fail_closed
+c08-hyperliquid test private::tests::fills_keep_identity_units_and_refuse_unsupported_payloads
+c08-hyperliquid test private::tests::funding_account_and_mode_are_exact_and_conservative
+c08-hyperliquid test private::tests::order_rows_map_to_conservative_engine_inputs
+c08-hyperliquid test scope::tests::scope_refuses_equal_addresses_and_owns_only_its_session
+c08-hyperliquid test signed_transport::tests::emergency_queue_proceeds_while_ordinary_transport_is_saturated
+c08-hyperliquid test signed_transport::tests::signed_http_outcomes_are_classified_with_no_retry_or_redirect
+c08-hyperliquid test source::tests::deadlines_saturate
+c08-hyperliquid test source::tests::venue_text_is_truncated_on_a_character_boundary
+c08-hyperliquid test stats::tests::buckets_are_contiguous_and_cover_the_range
+c08-hyperliquid test stats::tests::signed_range_tracks_both_extremes
+c08-hyperliquid test stats::tests::snapshot_reflects_counters
+c08-hyperliquid test stats::tests::summarizes_within_bucket_resolution
+c08-hyperliquid test websocket::tests::destinations_are_testnet_or_loopback_only
+c08-hyperliquid test wire::tests::accepts_the_documented_and_observed_acknowledgements
+c08-hyperliquid test wire::tests::classifies_channels
+c08-hyperliquid test wire::tests::rejects_any_difference_from_the_request
+c08-hyperliquid test wire::tests::rejects_malformed_envelopes
+c08-hyperliquid test wire::tests::requests_match_the_documented_wire_form
+c08-hyperliquid test wire::tests::symbol_is_json_escaped
+c08-hyperliquid result passed=76 failed=0 ignored=0
+c08-allocations c08_alloc clearinghouse=1/544
+c08-allocations c08_alloc rows=1 order_updates=2/960 fills=2/1280 funding=2/544 ledger_insert=1 ledger_duplicate=0 history=2
+c08-allocations c08_alloc rows=500 order_updates=16/244800 fills=16/326400 funding=16/138720 ledger_insert=82 ledger_duplicate=0 history=9
+c08-allocations c08_alloc rows=64 order_updates=10/29760 fills=10/39680 funding=10/16864 ledger_insert=10 ledger_duplicate=0 history=6
+c08-coordinator test account_data::tests::a_live_local_order_missing_at_the_venue_or_a_position_mismatch_fails_closed
+c08-coordinator test account_data::tests::bounded_queue_reports_overflow_after_draining_and_worker_never_blocks_the_writer
+c08-coordinator test account_data::tests::clean_flat_account_verifies_as_venue_observed_and_authorizes_nothing
+c08-coordinator test account_data::tests::conflicting_fill_identity_in_history_holds
+c08-coordinator test account_data::tests::fencing_revokes_the_session_and_refuses_older_or_equal_identities
+c08-coordinator test account_data::tests::foreign_exposure_unsupported_modes_and_transport_failures_hold
+c08-coordinator test account_data::tests::funding_mismatch_fails_verification
+c08-coordinator test account_data::tests::incomplete_history_is_held_and_never_submitted
+c08-coordinator test account_data::tests::local_fills_verify_against_attributed_history_and_ties_omit_it
+c08-coordinator test account_data::tests::stream_frames_become_session_facts_and_foreign_activity_is_isolated
+c08-coordinator test account_data::tests::trace::seeded_coordinator_trace
+c08-coordinator test account_data::tests::trace::status_mapping_trace
+c08-coordinator test account_data::tests::uncertain_cancellation_is_not_inferred_from_a_timeout_or_a_missing_order
+c08-coordinator test account_data::tests::uncertain_placement_is_resolved_only_by_terminal_venue_evidence_exactly_once
+c08-coordinator test account_data::tests::unstable_evidence_is_retried_with_a_bound_then_held
+c08-coordinator test account_data::tests::venue_observed_evidence_never_resolves_obligations_or_restates
+c08-coordinator result passed=16 failed=0 ignored=0
+c08-trace c08_status name=Open class=fault:unsupported(status)
+c08-trace c08_status name=badAloPxRejected class=terminal:rejected
+c08-trace c08_status name=badTriggerPxRejected class=terminal:rejected
+c08-trace c08_status name=canceled class=terminal:canceled
+c08-trace c08_status name=delistedCanceled class=terminal:canceled
+c08-trace c08_status name=filled class=terminal:filled
+c08-trace c08_status name=insufficientSpotBalanceRejected class=terminal:rejected
+c08-trace c08_status name=iocCancelRejected class=terminal:rejected
+c08-trace c08_status name=liquidatedCanceled class=terminal:canceled
+c08-trace c08_status name=marginCanceled class=terminal:canceled
+c08-trace c08_status name=marketOrderNoLiquidityRejected class=terminal:rejected
+c08-trace c08_status name=minTradeNtlRejected class=terminal:rejected
+c08-trace c08_status name=open class=live:open
+c08-trace c08_status name=openInterestCapCanceled class=terminal:canceled
+c08-trace c08_status name=openInterestIncreaseRejected class=terminal:rejected
+c08-trace c08_status name=oracleRejected class=terminal:rejected
+c08-trace c08_status name=partiallyFilled class=fault:unsupported(status)
+c08-trace c08_status name=perpMarginRejected class=terminal:rejected
+c08-trace c08_status name=perpMaxPositionRejected class=terminal:rejected
+c08-trace c08_status name=positionFlipAtOpenInterestCapRejected class=terminal:rejected
+c08-trace c08_status name=positionIncreaseAtOpenInterestCapRejected class=terminal:rejected
+c08-trace c08_status name=reduceOnlyCanceled class=terminal:canceled
+c08-trace c08_status name=reduceOnlyRejected class=terminal:rejected
+c08-trace c08_status name=rejected class=terminal:rejected
+c08-trace c08_status name=scheduledCancel class=terminal:canceled
+c08-trace c08_status name=selfTradeCanceled class=terminal:canceled
+c08-trace c08_status name=siblingFilledCanceled class=terminal:canceled
+c08-trace c08_status name=tickRejected class=terminal:rejected
+c08-trace c08_status name=tooAggressiveAtOpenInterestCapRejected class=terminal:rejected
+c08-trace c08_status name=triggered class=fault:unsupported(trigger)
+c08-trace c08_status name=unknownOid class=fault:unsupported(status)
+c08-trace c08_status name=vaultWithdrawalCanceled class=terminal:canceled
+c08-trace c08_trace_count held:financial_obligation=59
+c08-trace c08_trace_count held:foreign_exposure=171
+c08-trace c08_trace_count held:history_incomplete,foreign_exposure=183
+c08-trace c08_trace_count held:history_incomplete=301
+c08-trace c08_trace_count held:protocol=278
+c08-trace c08_trace_count held:rate_limited=783
+c08-trace c08_trace_count held:resource=140
+c08-trace c08_trace_count held:transport=139
+c08-trace c08_trace_count held:unstable=37
+c08-trace c08_trace_count held:unsupported=886
+c08-trace c08_trace_count retry=991
+c08-trace c08_trace_count submit:history=29
+c08-trace c08_trace_count submit:no_history=3
+c08-trace digest e6ac51aff5c8cb3de10aaa3fed16e3f19f2d14bb68de34f26bc04042bdf3d024 lines=4000
+c08-model c08_model class held:financial_obligation 59
+c08-model c08_model class held:foreign_exposure 171
+c08-model c08_model class held:history_incomplete 301
+c08-model c08_model class held:history_incomplete,foreign_exposure 183
+c08-model c08_model class held:protocol 278
+c08-model c08_model class held:rate_limited 783
+c08-model c08_model class held:resource 140
+c08-model c08_model class held:transport 139
+c08-model c08_model class held:unstable 37
+c08-model c08_model class held:unsupported 886
+c08-model c08_model class retry 991
+c08-model c08_model class submit 32
+c08-model c08_model mismatches=0
+c08-model c08_model statuses=32 matched=32 documented=29 documented_missing=0
+c08-model c08_model traces=4000 matched=4000
+c08-runtime c08_cut=reconcile_admitted image=process committed=0
+c08-runtime c08_cut=reconcile_durable image=process committed=1
+c08-runtime c08_cut=reconcile_synced image=process committed=1
+c08-runtime c08_cut=reconcile_written image=power_loss_synchronized_prefix committed=0
+c08-runtime c08_cut=reconcile_written image=process committed=1
+c08-runtime c08_fence cause=Conflict stage=Verified
+c08-runtime c08_fence cause=Disconnect stage=Verified
+c08-runtime c08_fence cause=Malformed(Schema) stage=Verified
+c08-runtime c08_fence cause=Overflow stage=Verified
+c08-runtime test execution_runtime::runtime_tests::account::a_pre_revision_journal_replays_with_its_original_semantics ... ok
+c08-runtime test execution_runtime::runtime_tests::account::failed_and_held_acquisition_do_not_grow_the_wal ... ok
+c08-runtime test execution_runtime::runtime_tests::account::ordinary_quota_exhaustion_holds_reconciliation_and_keeps_halt ... ok
+c08-runtime test execution_runtime::runtime_tests::account::revised_payload_variants_round_trip_and_older_readers_refuse_them ... ok
+c08-runtime test execution_runtime::runtime_tests::account::revised_venue_facts_are_journaled_and_replayed ... ok
+c08-runtime test execution_runtime::runtime_tests::account::unattributed_settlement_is_retained_journaled_and_replayed ... ok
+c08-runtime test execution_runtime::runtime_tests::account::venue_observed_reconciliation_is_journaled_replayed_and_fenced ... ok
+c08-held c08_held execution exit=1 expected=1 ok
+c08-held c08_held observe-example exit=1 expected=1 ok
+c08-held c08_held observe-plan exit=0 expected=0 ok
+c08-held c08_held observe-unapproved exit=1 expected=1 ok
+r1-observation test testnet_observation::audit::tests::an_empty_account_is_not_applicable_rather_than_validated
+r1-observation test testnet_observation::audit::tests::average_cost_handles_flips_and_short_positions_exactly
+r1-observation test testnet_observation::audit::tests::consistent_manual_activity_passes_every_check_and_stays_foreign
+r1-observation test testnet_observation::audit::tests::each_inconsistency_fails_its_check
+r1-observation test testnet_observation::audit::tests::formats_are_exact
+r1-observation test testnet_observation::audit::tests::status_history_grouping_is_robust_to_repetition_ties_and_identity_conflicts
+r1-observation test testnet_observation::audit::tests::status_history_rows_are_grouped_by_order
+r1-observation test testnet_observation::tests::campaign_requires_the_exact_plan_digest_and_no_credentials
+r1-observation test testnet_observation::tests::rows_are_live_replayed_or_boundary_by_venue_time
+r1-observation result passed=9 failed=0 ignored=0
+r2-held-plan-digest 626a58a4bebb02cc1b8028ed86682206cbf90dcf91640c1b39bd55ce0cf5782d
+r2-runtime r2_cut=funding_admitted image=process retained_before_restart=false
+r2-runtime r2_cut=funding_durable image=process retained_before_restart=true
+r2-runtime r2_cut=funding_synced image=process retained_before_restart=true
+r2-runtime r2_cut=funding_written image=power_loss_synchronized_prefix retained_before_restart=false
+r2-runtime r2_cut=funding_written image=process retained_before_restart=true
+r2-precedence r2_precedence traces=4000 current_rule_mismatches=0
+r2-precedence r2_precedence variant=ambiguity_first mismatches=4
+r2-precedence r2_precedence variant=default_mode_accepted mismatches=226
+r2-precedence r2_precedence variant=funding_not_attributed mismatches=60
+r2-engine test a_late_fill_or_foreign_activity_contradicts_an_attribution
+r2-engine test a_new_anchor_requires_both_the_account_and_the_engine_flat
+r2-engine test a_new_private_session_discards_the_trace
+r2-engine test a_restatement_discards_the_trace_it_replaced
+r2-engine test a_settlement_is_applied_only_on_a_traced_historical_position
+r2-engine test an_order_that_can_still_fill_defers_attribution_until_retry
+r2-engine test duplicates_and_conflicts_are_recognized_before_attribution
+r2-engine test foreign_and_unattributable_activity_break_continuity_from_their_time
+r2-engine test seeded_attribution_trace
+r2-engine test the_legacy_authoritative_funding_path_keeps_its_semantics
+r2-engine test the_same_session_attributes_the_traced_settlement
+r2-engine test venue_facts_replay_to_the_same_state_including_the_timeline
+r2-engine result passed=12 failed=0 ignored=0
+r2-engine r2_timeline_corrupt_attributed=4
+r2-engine r2_timeline_count broken=11083
+r2-engine r2_timeline_count equal_timestamp=1339
+r2-engine r2_timeline_count evicted=127
+r2-engine r2_timeline_count in_flux=815
+r2-engine r2_timeline_count no_anchor=12880
+r2-engine r2_timeline_count ok=3421
+r2-engine r2_timeline_count position_mismatch=657
+r2-engine r2_timeline_count zero_position=8344
+r2-engine r2_timeline_unseen_attributed=4
+r2-trace digest 123df0204931da6713afe83e92bf0cec53fa2562b5241446dd4d3db92e07e1d4 lines=6000
+r2-attribution-model r2_model class broke 63105
+r2-attribution-model r2_model class broken 11083
+r2-attribution-model r2_model class contradicts 713
+r2-attribution-model r2_model class equal_timestamp 1339
+r2-attribution-model r2_model class evicted 127
+r2-attribution-model r2_model class hidden 4626
+r2-attribution-model r2_model class in_flux 815
+r2-attribution-model r2_model class no_anchor 12880
+r2-attribution-model r2_model class ok 3421
+r2-attribution-model r2_model class position_mismatch 657
+r2-attribution-model r2_model class reset 2770
+r2-attribution-model r2_model class traced 30572
+r2-attribution-model r2_model class zero_position 8344
+r2-attribution-model r2_model mismatches=0 oracle_failures=0
+r2-attribution-model r2_model missing_classes=-
+r2-attribution-model r2_model traces=6000 matched=6000 steps=140452
+r2-allocations test attribution_allocates_only_at_construction
+r2-allocations test restatement_memory_is_bounded_and_recovery_inputs_do_not_allocate
+r2-allocations result passed=2 failed=0 ignored=0
+r2-allocations 100 unattributed settlements retained, then redelivered: 0 blocks, 0 bytes
+r2-allocations after restatement n=100000: 10001 steady-state inputs, 0 blocks, 0 bytes
+r2-allocations after restatement n=10000: 10001 steady-state inputs, 0 blocks, 0 bytes
+r2-allocations after restatement n=1000: 10001 steady-state inputs, 0 blocks, 0 bytes
+r2-allocations initialization: 17 blocks, 5079040 bytes; heap_bytes() 5079040 bytes, of which the attribution ring 1024 entries
+r2-allocations live state heap_bytes: 5079040 (TradingState inline 2288 B, RestatementEvidence inline 160 B)
+r2-allocations model n=100000: evidence 9600160 bytes, qualification 11855360 bytes, candidate 5081328 bytes, working 26537344 bytes; measured restatement 16281328 bytes (0.961 of the model)
+r2-allocations model n=10000: evidence 960160 bytes, qualification 1775360 bytes, candidate 5081328 bytes, working 7817344 bytes; measured restatement 6201328 bytes (0.904 of the model)
+r2-allocations model n=1000: evidence 96160 bytes, qualification 767360 bytes, candidate 5081328 bytes, working 5945344 bytes; measured restatement 5193328 bytes (0.888 of the model)
+r2-allocations oversized evidence n=1000000 (96000160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+r2-allocations oversized evidence n=300000 (28800160 evidence bytes) refused at admission: 0 blocks, 0 bytes
+r2-allocations phase A (3072 cycles, 6144 traced fills, ring wrapped 6x): 0 blocks, 0 bytes; 3072 settlements attributed
+r2-allocations phase B (1000 cycles with a break and a re-anchor each): 0 blocks, 0 bytes; 1000 anchors
+r2-allocations restatement n=100000: evidence history 9600000 bytes; qualification 3 blocks, 11200000 bytes, peak above live 11200000; restatement 21 blocks, 16281328 bytes, peak above live not attributable; heap_bytes after 5079040
+r2-allocations restatement n=10000: evidence history 960000 bytes; qualification 3 blocks, 1120000 bytes, peak above live not attributable; restatement 21 blocks, 6201328 bytes, peak above live 5401328; heap_bytes after 5079040
+r2-allocations restatement n=1000: evidence history 96000 bytes; qualification 3 blocks, 112000 bytes, peak above live 112000; restatement 21 blocks, 5193328 bytes, peak above live 5113328; heap_bytes after 5079040
+r2-allocations stale restatement refusal: 0 blocks, 0 bytes; abandon and begin recovery: 0 blocks
+r2-market-allocations test the_book_path_allocates_only_where_documented
+r2-market-allocations result passed=1 failed=0 ignored=0
+r2-advisories test deeply_nested_private_keys_in_venue_input_fail_without_exhausting_the_stack
+r2-advisories test locked_serde_json_bounds_nested_raw_value_parsing
+r2-advisories test locked_serde_json_validates_raw_value_taken_from_a_map
+r2-advisories test market_data_envelope_refuses_the_private_raw_value_key
+r2-advisories test private_info_rows_refuse_the_private_raw_value_key
+r2-advisories result passed=5 failed=0 ignored=0

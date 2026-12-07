@@ -1,0 +1,16 @@
+serde_json_1.0.154: serde_json v1.0.154
+serde_json_1.0.157: serde_json v1.0.157
+
+metric,median_1.0.154_ns,median_1.0.157_ns,ratio_157_over_154,rounds
+c08_probe/decode_fill_page_ns,34300.0,32750.0,0.955,5
+c08_probe/decode_funding_page_ns,360150.0,344350.0,0.956,5
+c08_probe/decode_order_frame_ns,9.5,9.5,1.000,5
+market_data/decode_and_validate,4026.9,4074.9,1.012,5
+market_data/envelope_split,1721.8,3711.5,2.156,5
+market_data/publish_copy,132.6,131.8,0.994,5
+
+r2_attribution,metric,runs,median_ns,p90_ns,min_ns,max_ns
+r2_attribution,fill_cycle_execution_fill,31,1015.7,1095.8,919.1,1166.9
+r2_attribution,fill_cycle_venue_fill,31,1064.3,1190.4,958.5,1247.6
+r2_attribution,attribute_full_ring,31,796.4,847.5,748.4,890.9
+r2_attribution,venue_funding_attributed,31,24.7,28.5,22.9,41.6

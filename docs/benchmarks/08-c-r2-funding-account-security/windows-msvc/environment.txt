@@ -1,0 +1,17 @@
+Windows-11-10.0.26300-SP0
+Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-pc-windows-msvc
+release: 1.91.1
+LLVM version: 21.1.2
+cargo 1.91.1 (ea2d97820 2025-10-10)
+linker C:\Program Files\Git\usr\bin\link.exe
+os.cpu_count=24
+env CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_NET_OFFLINE=true CARGO_PROFILE_BENCH_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
+source_tree_sha256 47af2e2b51e23ef5b75062f28086a4404beeef1744ea668fa12df8e59a040e0e (209 files: Cargo.toml, Cargo.lock, rust-toolchain.toml, crates, tools)
+cargo_lock_sha256 0c54a13c6e77752bd2823b991d0c96e76d2f3b0755055ad2b79c331951edf8b3
+rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c

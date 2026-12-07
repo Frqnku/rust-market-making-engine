@@ -1,0 +1,65 @@
+advisory-db https://github.com/rustsec/advisory-db.git (fresh shallow clone 2026-12-07T18:27:01Z)
+revision 3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b
+commit_date 2026-12-07T14:59:19+01:00
+crate_advisories 1607 (unchanged since the Lot 08-C-R1 scan, revision a34fddc1...)
+crates/serde_json: RUSTSEC-2026-0649.md, RUSTSEC-2026-0650.md
+Cargo.lock sha256 0c54a13c6e77752bd2823b991d0c96e76d2f3b0755055ad2b79c331951edf8b3
+  (Lot 08-C-R1: a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae)
+
+Advisories (official sources, read 2026-12-07)
+- RUSTSEC-2026-0649 serde_json, "Deserializing RawValue from Map skips JSON validation".
+  Reported 2026-12-06, issued 2026-12-07. Patched >=1.0.157, unaffected <1.0.131.
+  Reference serde-rs/json#1382. Not affected per the advisory: RawValue from JSON text
+  (from_str, from_slice, from_reader) and from Value (from_value).
+- RUSTSEC-2026-0650 serde_json, "Parsing Value from untrusted input can overflow stack".
+  Category denial-of-service. Reported 2026-12-06, issued 2026-12-07. Patched >=1.0.157,
+  unaffected <1.0.29. Reference serde-rs/json#1383. A chain of
+  "$serde_json::private::RawValue" objects is parsed again with a fresh recursion limit.
+- serde-rs/json release v1.0.157 (2026-12-07): "Validate RawValue contents are valid JSON
+  when deserializing from Map (#1382, #1384)" and "Prevent stack overflow when deserializing
+  nested RawValue (#1383, #1384)". 1.0.155 and 1.0.156 fix neither advisory.
+
+Dependency change (lock-diff.txt)
+- serde_json 1.0.154 -> 1.0.157: version and checksum only, no other package changes.
+- Manifest: workspace requirement "1.0.157", features ["std", "raw_value"], unchanged otherwise.
+- rust-version 1.71 in both 1.0.154 and 1.0.157 (workspace toolchain 1.91.1).
+  License MIT OR Apache-2.0, unchanged. Maintainer and repository unchanged (serde-rs/json).
+- Users (serde_json-inverse-tree.txt): mm-hyperliquid, mm-app; criterion, dhat and
+  tinytemplate for development only.
+- Source change 1.0.154 -> 1.0.157 (registry sources): RawValue::from_borrowed and
+  from_owned validate the text again (Deserializer::ignore_raw_value) and refuse an object
+  key equal to the private token, escaped or not (NestedRawValue), and leading or trailing
+  whitespace. The validation uses the deserializer scratch buffer: one extra allocation per
+  borrowed RawValue (crates/hyperliquid/tests/allocations.rs, envelope split 2 blocks and
+  16 bytes instead of 1 and 8).
+
+Scan (scan.py, unchanged copy of the Lot 08-C scanner)
+- windows-scan.txt: current Cargo.lock, 0 vulnerabilities, 1 accepted warning
+  (RUSTSEC-2024-0436 paste 1.0.15, unmaintained), exit 0.
+- control-scan.txt: Lot 08-C-R1 Cargo.lock, RUSTSEC-2026-0649 and RUSTSEC-2026-0650 on
+  serde_json 1.0.154, exit 1.
+
+Regression tests (crates/hyperliquid/tests/serde_json_advisories.rs)
+- The market-data envelope, the user-stream envelope type and the private-info fill rows
+  refuse the private key in a borrowed payload; the token as a value is ordinary data.
+- The RUSTSEC-2026-0650 reproducer (64 layers) and a 50,000-deep chain fail cleanly on a
+  256 KiB thread stack, through serde_json::Value and through the venue decoders.
+- The RUSTSEC-2026-0649 reproducer (RawValue from a Map holding several JSON values) is
+  refused; a single value is still accepted.
+- windows-advisory-control.txt (advisory_control.py): all 5 pass on 1.0.157. On 1.0.154 the
+  same file fails all 5, and the 0650 reproducer aborts the process with a stack overflow
+  (exit 3221225725, STATUS_STACK_OVERFLOW).
+
+cargo-audit (official tool): NOT RUN
+- cargo-audit 0.23.0 is still the latest release (GitHub API, published 2026-11-10T13:59:23Z).
+  Published digests: windows-msvc sha256:aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4,
+  linux-musl sha256:4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811.
+  The archives kept from Lot 08-B4/08-C match both digests; cargo-audit.exe extracted
+  sha256 da6176c4ff085a66c3c56053d373b9599f72dabad90fc8e318f0f054929cbb5a.
+- Running the downloaded binary was refused by the session's execution policy
+  (2026-12-07, as in Lot 08-C). The restriction was not bypassed: the binary kept in WSL
+  from Lot 08-B3 was not run either. cargo-audit is not installed in either toolchain.
+- The independent scan, the control lockfile and the regression tests above replace it.
+  The owner can run, outside the repository:
+    cargo-audit audit --no-fetch --stale --db <advisory-db> --file Cargo.lock
+  Expected: 0 vulnerabilities, 1 warning (RUSTSEC-2024-0436).

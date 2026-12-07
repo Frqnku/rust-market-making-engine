@@ -1,0 +1,13 @@
+serde_json v1.0.157
+├── criterion v0.8.2
+│   [dev-dependencies]
+│   └── mm-hyperliquid v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\hyperliquid)
+│       └── mm-app v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\app)
+├── dhat v0.3.3
+│   [dev-dependencies]
+│   ├── mm-app v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\app)
+│   └── mm-hyperliquid v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\hyperliquid) (*)
+├── mm-app v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\app)
+├── mm-hyperliquid v0.1.0 (C:\Users\ugoti\Desktop\DeFi\rust-market-making-engine\crates\hyperliquid) (*)
+└── tinytemplate v1.2.1
+    └── criterion v0.8.2 (*)

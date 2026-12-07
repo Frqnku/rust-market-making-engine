@@ -1,0 +1,12 @@
+serde_json_1.0.157: serde_json v1.0.157
+serde_json_1.0.157 market_data_envelope_refuses_the_private_raw_value_key pass exit=0
+serde_json_1.0.157 deeply_nested_private_keys_in_venue_input_fail_without_exhausting_the_stack pass exit=0
+serde_json_1.0.157 private_info_rows_refuse_the_private_raw_value_key pass exit=0
+serde_json_1.0.157 locked_serde_json_bounds_nested_raw_value_parsing pass exit=0
+serde_json_1.0.157 locked_serde_json_validates_raw_value_taken_from_a_map pass exit=0
+serde_json_1.0.154: serde_json v1.0.154
+serde_json_1.0.154 market_data_envelope_refuses_the_private_raw_value_key fail exit=101
+serde_json_1.0.154 deeply_nested_private_keys_in_venue_input_fail_without_exhausting_the_stack fail exit=101
+serde_json_1.0.154 private_info_rows_refuse_the_private_raw_value_key fail exit=101
+serde_json_1.0.154 locked_serde_json_bounds_nested_raw_value_parsing stack-overflow exit=3221225725
+serde_json_1.0.154 locked_serde_json_validates_raw_value_taken_from_a_map fail exit=101

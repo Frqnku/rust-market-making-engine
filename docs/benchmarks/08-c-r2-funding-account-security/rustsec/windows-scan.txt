@@ -1,0 +1,4 @@
+advisories 1607 registry_packages 200
+warning RUSTSEC-2024-0436 paste 1.0.15 informational=unmaintained
+vulnerabilities 0 warnings 1
+exit=0
