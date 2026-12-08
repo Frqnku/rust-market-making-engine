@@ -150,3 +150,5 @@ studies/**/results/**/*.csv
 docs/benchmarks/**/held-observe.json
 docs/benchmarks/**/testnet-observation.txt
 docs/benchmarks/**/benchmark-host.txt
+docs/benchmarks/**/campaign-*/console.txt
+docs/benchmarks/**/campaign-*/report-summary.txt
