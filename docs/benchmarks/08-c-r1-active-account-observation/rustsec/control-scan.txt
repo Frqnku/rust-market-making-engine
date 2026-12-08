@@ -1,0 +1,8 @@
+Control lockfile: the Lot 08-C control (rustsec/control.txt there; known vulnerable versions; expected exit 1)
+$ py -3 -I -B scan.py <advisory-db> control.lock
+advisories 1607 registry_packages 3
+vulnerability RUSTSEC-2021-0003 smallvec 1.6.0
+vulnerability RUSTSEC-2020-0071 time 0.2.22
+warning RUSTSEC-2026-0386 tokio 1.38.2 informational=unsound
+vulnerabilities 2 warnings 1
+exit=1

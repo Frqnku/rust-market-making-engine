@@ -1,0 +1,44 @@
+advisory-db https://github.com/rustsec/advisory-db.git (fresh shallow clone 2026-12-07T13:53:38Z)
+revision a34fddc1b7cde74f71d4a9442f9bc8a22186d4de
+commit_date 2026-12-07T14:52:22+01:00
+crate_advisories 1607 (1597 at the Lot 08-C scan, revision 7720381b..., committed 2026-12-05)
+Cargo.lock sha256 a0bd0ca8d30b96929ec9f8cb1cdb7c56d07bb45db4bf407f01951b093941abae (unchanged since Lot 08-B2; no dependency changed in Lot 08-C-R1)
+
+Method
+- The Lot 08-C scanner (docs/benchmarks/08-c-private-data-reconciliation/rustsec/scan.py) applies
+  the patched and unaffected requirements of every advisory to every crates.io package of Cargo.lock.
+- control-scan.txt: the Lot 08-C control lockfile is still flagged (exit 1).
+- windows-scan.txt: 2 vulnerabilities and 1 accepted warning (exit 1).
+
+Result
+- RUSTSEC-2024-0436 paste 1.0.15, unmaintained: informational, accepted in earlier lots.
+- RUSTSEC-2026-0649 serde_json 1.0.154 (published 2026-12-06, patched >= 1.0.157):
+  deserializing RawValue from a serde_json Map skips JSON validation.
+- RUSTSEC-2026-0650 serde_json 1.0.154 (published 2026-12-06, patched >= 1.0.157, denial of service):
+  parsing a serde_json Value from untrusted input can overflow the stack through the
+  "$serde_json::private::RawValue" key, bypassing the nesting limit.
+Both advisories are new since the Lot 08-C scan. The workspace enables the raw_value feature.
+
+Exposure analysis (source as qualified)
+- Venue responses and stream frames are decoded from JSON text into typed structs and into
+  &RawValue borrowed from that text (wire.rs, private.rs, account_stream.rs, detail.rs). The
+  0649 advisory states that RawValue deserialized from JSON text is not affected; no
+  production code deserializes RawValue from a Map.
+- The token that 0650 abuses is interpreted only by the Value deserializer (serde_json
+  1.0.154 src/value/de.rs, KeyClass::RawValue under cfg(feature = "raw_value")). The only
+  production parse into Value is execution_scenario.rs, which reads the signed body that the
+  simulation itself produced, not venue input. Every other Value use builds outgoing requests
+  or is test-only.
+- Conclusion: neither advisory is reachable from venue input in the qualified source. The
+  dependency is still vulnerable as published.
+
+Decision
+- The lockfile is not changed in this lot. The patched release is not in the offline dependency
+  cache, and an upgrade changes the qualified source of every platform. It needs its own change,
+  with the dependency evidence that AGENTS.md requires and a full requalification.
+- Recommended: upgrade serde_json to >= 1.0.157 before Lot 08-D, and add a test that a
+  "$serde_json::private::RawValue" key in a venue frame is rejected or ignored.
+
+Skipped
+- cargo-audit was not run (as in Lot 08-C). The independent scan above is the evidence.
+- Linux scan: the scan is platform-independent, and WSL's Python 3.10 has no TOML parser.

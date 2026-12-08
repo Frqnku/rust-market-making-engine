@@ -1,0 +1,7 @@
+$ py -3 -I -B docs/benchmarks/08-c-private-data-reconciliation/rustsec/scan.py <advisory-db> Cargo.lock
+advisories 1607 registry_packages 200
+vulnerability RUSTSEC-2026-0649 serde_json 1.0.154
+vulnerability RUSTSEC-2026-0650 serde_json 1.0.154
+warning RUSTSEC-2024-0436 paste 1.0.15 informational=unmaintained
+vulnerabilities 2 warnings 1
+exit=1

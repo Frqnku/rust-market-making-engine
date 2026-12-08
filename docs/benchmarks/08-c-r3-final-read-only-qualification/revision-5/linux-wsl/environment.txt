@@ -1,0 +1,17 @@
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+x86_64
+3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+binary: rustc
+commit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb
+commit-date: 2025-11-07
+host: x86_64-unknown-linux-gnu
+release: 1.91.1
+LLVM version: 21.1.2
+cargo 1.91.1 (ea2d97820 2025-10-10)
+linker cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+os.cpu_count=24
+env CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_NET_OFFLINE=true CARGO_PROFILE_BENCH_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
+source_tree_sha256 ef359063a3eeb73dada7ffd9f6ad0e38cfcdd9fdabf329d01afb3996abd2e345 (211 files: Cargo.toml, Cargo.lock, rust-toolchain.toml, crates, tools)
+cargo_lock_sha256 0c54a13c6e77752bd2823b991d0c96e76d2f3b0755055ad2b79c331951edf8b3
+rust_toolchain_sha256 5bb9d6955bcc45084d6975ac2823b6034bb6a29cca425a1ce5cfcb2123e2465c
